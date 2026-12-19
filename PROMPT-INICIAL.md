@@ -4,7 +4,7 @@ Trabalhe em fases (F0 a F6). Ao fim de cada fase, pare, mostre o que mudou e pro
 ## Andamento
 Marcar [x] só quando eu aprovar a fatia e pedir o commit (o check entra no mesmo commit).
 - [x] F0 · Setup
-- [ ] F1 · Imagens
+- [x] F1 · Imagens
 - [ ] F2 · Estrutura + faixa de aviso + navbar
 - [ ] F3 · Hero
 - [ ] F4 · Time Panettone × Time Chocottone
@@ -45,6 +45,9 @@ Seção pinada com ScrollTrigger (~300vh):
    (as metades se afastam e giram levemente, revelando o miolo com frutas) → passas e frutas cristalizadas
    "explodem" em parallax, com profundidades e velocidades diferentes → o título vira "Feito com fermentação natural."
 Peças em SVG por camadas (comentários "TROCAR:"), prontas para virar PNG recortado depois.
+Observação: na F3 pode ser que precisemos de imagens geradas por IA (metades do panettone com miolo, frutas e passas, gotas
+de chocolate, panettone inteiro, caixa em branco). Matheus gera no ChatGPT (prompts e regras na conversa da F1) e envia os
+PNGs; registrar em public/img/CREDITS.md como "gerada por IA". Avisar antes de começar a F3 quais peças fazem falta.
 
 ## F4 · Time Panettone × Time Chocottone (divisor arrastável)
 Tela dividida: à esquerda, o panettone (fundo creme, passas e frutas flutuando); à direita, o chocottone (fundo chocolate,

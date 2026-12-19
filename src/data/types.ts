@@ -11,3 +11,13 @@ export type VerifiedText = {
   source: string;
   verifiedAt: string;
 };
+
+export type GeneratedImage = {
+  name: string;
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  widths: number[];
+  alpha: boolean;
+};
