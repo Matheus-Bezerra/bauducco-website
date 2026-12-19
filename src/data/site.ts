@@ -1,3 +1,5 @@
+import { OFFICIAL } from "./links";
+
 export const SITE = {
   name: "Bauducco Natal · experiência conceitual",
   shortName: "Bauducco Natal",
@@ -9,4 +11,20 @@ export const SITE = {
 
 export const NAV = {
   skip: "Pular para o conteúdo",
+  label: "Principal",
+  home: "Bauducco Natal, voltar ao início",
+  homeHref: "#inicio",
+  cta: { label: "Monte seu cartão", short: "Seu cartão", href: "#cartao" },
+} as const;
+
+export const NOTICE = {
+  text: "Protótipo de portfólio: redesign conceitual independente, sem vínculo ou aprovação da Bauducco.",
+  link: { label: "Site oficial", href: OFFICIAL.home },
+  newTab: "(abre em nova aba)",
+} as const;
+
+export const BRAND_LOGO = {
+  src: "/img/brand/bauducco-logo.svg",
+  width: 138,
+  height: 48,
 } as const;

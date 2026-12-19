@@ -5,7 +5,7 @@ Trabalhe em fases (F0 a F6). Ao fim de cada fase, pare, mostre o que mudou e pro
 Marcar [x] só quando eu aprovar a fatia e pedir o commit (o check entra no mesmo commit).
 - [x] F0 · Setup
 - [x] F1 · Imagens
-- [ ] F2 · Estrutura + faixa de aviso + navbar
+- [x] F2 · Estrutura + faixa de aviso + navbar
 - [ ] F3 · Hero
 - [ ] F4 · Time Panettone × Time Chocottone
 - [ ] F5 · Fermentação natural + catálogo

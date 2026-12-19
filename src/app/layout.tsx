@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
+import { SiteHeader } from "@/components/SiteHeader";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { NAV, SITE } from "@/data/site";
 import "lenis/dist/lenis.css";
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           {NAV.skip}
         </a>
+        <SiteHeader />
         <SmoothScroll>
           <main id="conteudo" tabIndex={-1} className="outline-none">
             {children}
