@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@custom-variant dk (@media (width >= 900px));
+@custom-variant hover-mouse (@media (hover: hover) and (pointer: fine));
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg2);
+  --color-fg: var(--fg);
+  --color-accent: var(--accent);
+  --color-on: var(--on);
+
+  --font-display: var(--font-fraunces), "Georgia", serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+@theme {
+  --color-gold: #fdb71a;
+  --color-gold-deep: #f2a100;
+  --color-chocolate: #4b2a1a;
+  --color-chocolate-soft: #5e3824;
+  --color-ribbon: #d52b1e;
+  --color-cream: #fbf6ee;
+  --color-cream-deep: #f3e7d3;
+
+  --breakpoint-dk: 56.25rem;
+
+  --text-display: clamp(3rem, 7.4vw, 6rem);
+  --text-title: clamp(2.25rem, 4.6vw, 4rem);
+  --text-lead: 1.125rem;
+  --text-label: 0.75rem;
+
+  --leading-display: 0.95;
+  --tracking-display: -0.03em;
+
+  --radius-pill: 999px;
+  --radius-card: 24px;
+
+  --spacing-gutter: 20px;
+  --spacing-gutter-dk: 4vw;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root {
+  --bg: #fbf6ee;
+  --bg2: #f3e7d3;
+  --fg: #4b2a1a;
+  --accent: #fdb71a;
+  --on: #4b2a1a;
+  --gutter: var(--spacing-gutter);
+  color-scheme: light;
+}
+
+@media (width >= 900px) {
+  :root {
+    --gutter: var(--spacing-gutter-dk);
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-cream);
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-gutter: stable;
+    scrollbar-color: color-mix(in srgb, var(--color-chocolate) 55%, transparent) var(--color-cream);
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button {
+    cursor: pointer;
+  }
+  a {
+    text-underline-offset: 0.2em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-chocolate);
+  }
+  input,
+  textarea {
+    caret-color: var(--color-ribbon);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
