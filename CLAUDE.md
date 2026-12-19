@@ -4,6 +4,13 @@ Redesign conceitual independente (portfólio de Matheus Bezerra · @dev.matheusb
 O aviso de conceito aparece na faixa fixa do topo e no rodapé. Projeto de vitrine para reels no Instagram: as animações
 precisam ser impressionantes, suaves (60 fps) e boas de gravar em tela.
 
+## Trabalho por fatias (ênfase)
+O projeto é feito em fatias (F0 a F6, em PROMPT-INICIAL.md). Uma fatia por vez, sem adiantar trabalho da próxima.
+Ao fim de cada fatia: parar, mostrar o que mudou, propor o commit e esperar meu "ok". Não avançar sem ele.
+O checkbox da fatia em PROMPT-INICIAL.md só é marcado ([x]) depois que eu aprovar e pedir o commit; o check entra
+no mesmo commit. Fatia sem minha aprovação continua [ ], mesmo que o código esteja pronto e passando.
+Novas seções além das fatias só depois de F0 a F6 aprovadas, e combinadas comigo.
+
 ## Princípio do portfólio
 Cada projeto apresenta uma INOVAÇÃO. Não repetir mecânicas dos projetos anteriores:
 - Vero Latte: caixa que abre no scroll, padrão de picolés.
@@ -12,6 +19,11 @@ Aqui as mecânicas novas são: panettone que se parte ao meio no hero, divisor a
 scroll horizontal com a massa crescendo e gerador de cartão de Natal em PNG.
 Clima natalino integrado à experiência, nunca clip-art (nada de Papai Noel colado, gorro em tudo ou pisca-pisca):
 o destaque natalino é o laço de presente no hero, mais a contagem para a ceia e a neve sutil só no rodapé. Sem som automático.
+
+## Referência de estilo: ../monster-energy
+Meu projeto anterior fica na pasta irmã ../monster-energy. Use como referência do MEU jeito de criar sites:
+estrutura de pastas, src/data tipado, tema por seção, componentes, padrões de GSAP, scripts e o CLAUDE.md dele.
+Reaproveite a organização e a qualidade, nunca as mecânicas visuais (ver "Princípio do portfólio"). Só leitura: não altere nada lá.
 
 ## Stack
 Next.js (App Router) · React · TypeScript estrito · Tailwind v4 (@theme) · GSAP + ScrollTrigger (@gsap/react) · Lenis · sharp · pnpm.
@@ -34,23 +46,17 @@ Mesma base do projeto monster-energy. Outras libs só com motivo claro e depois 
 - Sem preços no site.
 
 ## Imagens
-- Prioridade 1: fotos oficiais do site da Bauducco / loja oficial (lojabauducco.vtexassets.com, decoims.com/bauducco).
-  Baixar com scripts/download-images.mjs (mesmo padrão do monster-energy): 1 pedido por vez, ~1 s de intervalo,
-  sem contornar bloqueio (403/429/captcha: para e avisa), sem adivinhar URL.
-- Prioridade 2: se a imagem não existir no site oficial, buscar na web (Google) preferindo fontes oficiais da marca
-  ou bancos com licença livre (Unsplash, Pexels). Sempre registrar origem e link.
-- Toda imagem salva em public/img/ com registro em public/img/CREDITS.md (arquivo, origem, URL, data).
-  Gerar variantes webp/avif 640/960/1440 com sharp. Não alterar as fotos originais.
-- Imagens geradas por IA só com minha aprovação explícita, registradas em CREDITS.md como "gerada por IA".
-- Peças do hero (caixa, panettone em metades, passas, frutas, gotas) começam como SVG em camadas separadas,
-  com comentário "TROCAR: nome-do-arquivo.png", para eu substituir por fotos recortadas depois.
-- Permissão de uso das fotos não verificada: manter robots noindex e o aviso de conceito.
+- Fotos do site oficial (bauducco.com.br / loja oficial) primeiro; se não houver, buscar na web. Baixar por script,
+  no padrão do ../monster-energy/scripts/download-images.mjs, com origem registrada em public/img/CREDITS.md.
+- Imagens por IA só com minha aprovação. Peças do hero começam em SVG por camadas ("TROCAR: arquivo.png").
+- Manter robots noindex e o aviso de conceito.
 
 ## Código
 - Tema por seção via variáveis CSS (--bg, --bg2, --fg, --accent, --on).
 - Animar só transform, opacity e clip-path. Respeitar prefers-reduced-motion.
 - Server Components por padrão; "use client" só onde há interação, scroll ou GSAP.
 - Lenis integrado ao ScrollTrigger (lenis.on("scroll", ScrollTrigger.update) + gsap.ticker).
+- Sem comentários no código (TS, TSX, CSS, mjs). Nomes claros no lugar. Única exceção: "TROCAR: arquivo.png" nas peças SVG.
 - Sem any. Sem warnings no console. Contraste AA. Interações acessíveis por teclado e touch.
 
 ## Comandos

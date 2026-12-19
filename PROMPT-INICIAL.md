@@ -1,6 +1,16 @@
 Leia o CLAUDE.md antes de tudo. Vamos criar do zero a experiência conceitual "Bauducco Natal" para o meu portfólio.
 Trabalhe em fases (F0 a F6). Ao fim de cada fase, pare, mostre o que mudou e proponha o commit. Não avance sem meu ok.
 
+## Andamento
+Marcar [x] só quando eu aprovar a fatia e pedir o commit (o check entra no mesmo commit).
+- [x] F0 · Setup
+- [ ] F1 · Imagens
+- [ ] F2 · Estrutura + faixa de aviso + navbar
+- [ ] F3 · Hero
+- [ ] F4 · Time Panettone × Time Chocottone
+- [ ] F5 · Fermentação natural + catálogo
+- [ ] F6 · Monte seu cartão + rodapé
+
 ## F0 · Setup
 Next.js (App Router) + TypeScript + Tailwind v4 + GSAP/@gsap/react + Lenis + sharp + ESLint/Prettier, com pnpm.
 Mesma organização do meu projeto monster-energy: src/app, src/components, src/data, scripts/, public/img/.

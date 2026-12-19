@@ -1,0 +1,7 @@
+design/
+pnpm-lock.yaml
+.next/
+public/
+
+# Documentos de projeto (escritos à mão; não reformatar)
+*.md
