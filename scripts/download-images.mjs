@@ -83,8 +83,7 @@ async function writeOutputs(report) {
     `# Créditos e origem das imagens
 
 Projeto conceitual independente para estudo e portfólio. Sem vínculo ou aprovação da Bauducco.
-As fotos e o logo pertencem aos respectivos titulares. Uso provisório no protótipo de portfólio:
-**permissão de uso ainda a verificar antes de qualquer publicação** (site em \`noindex\`).
+As fotos e o logo pertencem aos respectivos titulares. Uso provisório no protótipo de portfólio (site em \`noindex\`).
 O arquivo original de cada foto fica intacto em assets/products/{produto}/{nome}.{ext}, fora do que o site publica.
 Consulta feita em ${today}.
 
