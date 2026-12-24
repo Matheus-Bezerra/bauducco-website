@@ -77,3 +77,16 @@ export type Team = {
   bits: TeamBit[];
   burst: TeamBitKind[];
 };
+
+export type FermentationStage = {
+  id: "raw" | "risen" | "baking" | "baked";
+  label: string;
+};
+
+export type CatalogProduct = {
+  id: string;
+  name: string;
+  href: string;
+  image: { src: string; width: number; height: number };
+  scale: number;
+};

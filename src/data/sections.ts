@@ -2,18 +2,6 @@ import type { SectionStub } from "./types";
 
 export const SECTION_STUBS: SectionStub[] = [
   {
-    id: "fermentacao",
-    title: "Fermentação natural",
-    note: "O scroll horizontal com a massa crescendo chega na F5.",
-    theme: "gold",
-  },
-  {
-    id: "catalogo",
-    title: "Catálogo de Natal",
-    note: "As fotos oficiais dos produtos chegam na F5.",
-    theme: "cream",
-  },
-  {
     id: "cartao",
     title: "Monte seu cartão de Natal",
     note: "O gerador de cartão em PNG chega na F6.",

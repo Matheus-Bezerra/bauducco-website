@@ -1,3 +1,5 @@
+import { Catalog } from "@/components/catalog/Catalog";
+import { Fermentation } from "@/components/fermentation/Fermentation";
 import { Hero } from "@/components/hero/Hero";
 import { Teams } from "@/components/teams/Teams";
 import { SECTION_STUBS } from "@/data/sections";
@@ -9,6 +11,8 @@ export default function Home() {
     <>
       <Hero />
       <Teams />
+      <Fermentation />
+      <Catalog />
       {SECTION_STUBS.map((section) => (
         <section
           key={section.id}

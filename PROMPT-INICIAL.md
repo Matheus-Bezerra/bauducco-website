@@ -8,7 +8,7 @@ Marcar [x] só quando eu aprovar a fatia e pedir o commit (o check entra no mesm
 - [x] F2 · Estrutura + navbar
 - [x] F3 · Hero
 - [x] F4 · Time Panettone × Time Chocottone
-- [ ] F5 · Fermentação natural + catálogo
+- [x] F5 · Fermentação natural + mais produtos
 - [ ] F6 · Monte seu cartão + rodapé
 
 ## F0 · Setup
@@ -59,11 +59,15 @@ recheio ao vivo, e a fita ondula com a velocidade.
 Chocottone partido e gotas gerados por IA com aprovação, registrados em public/img/CREDITS.md. Originais em assets-src/,
 processados por scripts/process-team-art.mjs.
 
-## F5 · Fermentação natural (scroll horizontal) + catálogo
-- Painéis horizontais pinados: Massa → Fermentação → Forno → Mesa. Uma massa em SVG cresce com o scroll até virar
-  panettone no último painel. Frase-âncora: "A técnica usada há mais de 70 anos." Nenhum número inventado.
-- Catálogo de Natal: Panettone, Chocottone, latas e cestas, com as fotos oficiais. Sem preços. Hover com elevação e
-  tilt 3D leve seguindo o mouse. Botão "Ver na loja oficial".
+## F5 · A massa que empurra (scroll horizontal) + mais produtos na mesa
+- Seção pinada (540svh) com uma única massa no centro. Título e frases correm na horizontal e as letras sobem para contornar
+  a massa, que cresce, cai na forma, passa pelo arco do forno e chega à mesa como o panettone do hero. Mouse, toque ou Enter
+  afundam a massa. Barra com as etapas Massa, Fermentação, Forno e Mesa. Frase oficial dos 70 anos; nenhum número inventado.
+- Massa em canvas WebGL, sem lib nova. Sem WebGL aparecem as fotos; com movimento reduzido, as quatro etapas paradas.
+- "Mais produtos para a sua mesa": complemento leve, com 9 produtos oficiais pequenos sobre a toalha. Cada um leva à página
+  dele na loja oficial. Sem preços. Hover com elevação e tilt 3D leve; no celular, a mesa rola para o lado.
+Massas, panettone assando e toalha gerados por IA com aprovação, registrados em public/img/CREDITS.md. Originais em
+assets-src/, processados por scripts/process-fermentation-art.mjs. Recortes dos produtos em scripts/process-catalog-art.mjs.
 
 ## F6 · Monte seu cartão de Natal + rodapé
 - Campo "Seu nome" + escolha Time Panettone / Time Chocottone + 3 mensagens curtas. Preview ao vivo de um cartão 4:5
