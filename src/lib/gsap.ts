@@ -13,8 +13,4 @@ export const MQ = {
   mobile: "(max-width: 899px)",
 } as const;
 
-export function prefersReducedMotion(): boolean {
-  return typeof window !== "undefined" && window.matchMedia(MQ.reduced).matches;
-}
-
 export { gsap, ScrollTrigger, useGSAP };

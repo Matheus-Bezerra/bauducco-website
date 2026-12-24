@@ -82,7 +82,7 @@ type Sprite = {
   domeWidth?: [number, number];
 };
 
-export type DoughState = {
+type DoughState = {
   step: number;
   heat: number;
   lean: number;
@@ -90,7 +90,7 @@ export type DoughState = {
   poke: { x: number; y: number; amount: number };
 };
 
-export type DoughShape = { width: number; height: number; lift: number };
+type DoughShape = { width: number; height: number; lift: number };
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 const mix = (from: number, to: number, amount: number) => from + (to - from) * amount;

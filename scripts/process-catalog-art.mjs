@@ -1,13 +1,11 @@
 #!/usr/bin/env node
-import { mkdir, writeFile } from "node:fs/promises";
+import { writeFile } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { PRODUCTS_DIR, ROOT, webpWriter } from "./images.mjs";
 import { cutout } from "./cutout.mjs";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const PRODUCTS_DIR = path.join(ROOT, "public/img/products");
-const OUT_DIR = path.join(ROOT, "public/img/catalog");
+const write = webpWriter("catalog");
 const GENERATED = path.join(ROOT, "src/data/catalog-art.generated.ts");
 const MAX_SIDE = 640;
 
@@ -23,8 +21,6 @@ const PRODUCTS = [
   { id: "cesta-3-itens", file: "vista-1.jpg", convex: false },
 ];
 
-await mkdir(OUT_DIR, { recursive: true });
-
 const art = {};
 for (const { id, file, convex } of PRODUCTS) {
   const photo = await sharp(path.join(PRODUCTS_DIR, id, file))
@@ -32,12 +28,15 @@ for (const { id, file, convex } of PRODUCTS) {
     .png()
     .toBuffer();
   const { image } = await cutout(photo, undefined, { convex });
-  const { data, info } = await sharp(image)
-    .resize({ width: MAX_SIDE, height: MAX_SIDE, fit: "inside", withoutEnlargement: true })
-    .webp({ quality: 88, alphaQuality: 100, effort: 5 })
-    .toBuffer({ resolveWithObject: true });
-  await writeFile(path.join(OUT_DIR, `${id}.webp`), data);
-  art[id] = { src: `/img/catalog/${id}.webp`, width: info.width, height: info.height };
+  art[id] = await write(
+    id,
+    sharp(image).resize({
+      width: MAX_SIDE,
+      height: MAX_SIDE,
+      fit: "inside",
+      withoutEnlargement: true,
+    }),
+  );
 }
 
 await writeFile(
