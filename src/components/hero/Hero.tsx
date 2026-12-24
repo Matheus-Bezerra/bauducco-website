@@ -243,6 +243,7 @@ export function Hero() {
                   <button
                     type="button"
                     aria-label={HERO.pull}
+                    data-lenis-prevent-touch=""
                     className="hero-pull absolute bottom-[44%] left-[25%] z-20 h-[44%] w-[50%] cursor-grab touch-none rounded-card select-none focus-visible:outline-gold active:cursor-grabbing motion-reduce:hidden"
                   />
                 </div>
