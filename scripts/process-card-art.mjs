@@ -1,13 +1,11 @@
 #!/usr/bin/env node
-import { mkdir, writeFile } from "node:fs/promises";
+import { writeFile } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { ASSETS_DIR, ROOT, webpWriter } from "./images.mjs";
 import { cutout } from "./cutout.mjs";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SRC_DIR = path.join(ROOT, "assets-src");
-const OUT_DIR = path.join(ROOT, "public/img/card");
+const write = webpWriter("card");
 const GENERATED = path.join(ROOT, "src/data/card-art.generated.ts");
 const LOGO = path.join(ROOT, "public/img/brand/bauducco-logo.svg");
 
@@ -20,16 +18,8 @@ const LOGO_DENSITY = 420;
 
 const ramp = (value, from, to) => Math.min(1, Math.max(0, (value - from) / (to - from)));
 
-async function write(name, image, quality = 88) {
-  const { data, info } = await image
-    .webp({ quality, alphaQuality: 100, effort: 5 })
-    .toBuffer({ resolveWithObject: true });
-  await writeFile(path.join(OUT_DIR, `${name}.webp`), data);
-  return { src: `/img/card/${name}.webp`, width: info.width, height: info.height };
-}
-
 async function openMesh() {
-  const { image, bounds } = await cutout(path.join(SRC_DIR, "peneira.png"));
+  const { image, bounds } = await cutout(path.join(ASSETS_DIR, "peneira.png"));
   const { data, info } = await sharp(image).raw().toBuffer({ resolveWithObject: true });
   const { width, height } = info;
   const light = Buffer.alloc(width * height);
@@ -71,18 +61,16 @@ async function openMesh() {
   };
 }
 
-await mkdir(OUT_DIR, { recursive: true });
-
 const [sieve, table, sugar, logo] = await Promise.all([
   openMesh(),
   write(
     "mesa",
-    sharp(path.join(SRC_DIR, "mesa-escura.png"))
+    sharp(path.join(ASSETS_DIR, "mesa-escura.png"))
       .modulate({ saturation: 0.72, brightness: 0.95 })
       .resize({ width: 1536 }),
     80,
   ),
-  write("acucar", sharp(path.join(SRC_DIR, "textura-acucar.png")).resize({ width: 900 }), 82),
+  write("acucar", sharp(path.join(ASSETS_DIR, "textura-acucar.png")).resize({ width: 900 }), 82),
   write("logo", sharp(LOGO, { density: LOGO_DENSITY })),
 ]);
 

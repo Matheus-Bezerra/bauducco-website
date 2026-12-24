@@ -18,7 +18,7 @@ type Flake = {
   life: number;
 };
 type Line = { text: string; color: string };
-export type SnowLayout = { lines: Line[]; size: number; top: number };
+type SnowLayout = { lines: Line[]; size: number; top: number };
 
 export function measureSize(lines: string[], width: number, family: string, max: number) {
   const pen = document.createElement("canvas").getContext("2d");

@@ -1,13 +1,11 @@
 #!/usr/bin/env node
-import { mkdir, writeFile } from "node:fs/promises";
+import { writeFile } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { ASSETS_DIR, ROOT, webpWriter } from "./images.mjs";
 import { cutout as cutoutFile } from "./cutout.mjs";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SRC_DIR = path.join(ROOT, "assets-src");
-const OUT_DIR = path.join(ROOT, "public/img/hero");
+const save = webpWriter("hero");
 const GENERATED = path.join(ROOT, "src/data/hero-art.generated.ts");
 
 const LOAF_HEIGHT = 1080;
@@ -38,20 +36,14 @@ const BITS = [
   { kind: "cherry", file: "fruta-cereja", alt: "Cereja cristalizada" },
 ];
 
-const cutout = async (file, region) =>
-  (await cutoutFile(path.join(SRC_DIR, `${file}.png`), region)).image;
+const write = (name, image, resize) =>
+  save(name, sharp(image).resize({ ...resize, withoutEnlargement: true }));
 
-async function write(name, image, resize) {
-  const pipeline = sharp(image).resize({ ...resize, withoutEnlargement: true });
-  const { data, info } = await pipeline
-    .webp({ quality: 88, alphaQuality: 100, effort: 5 })
-    .toBuffer({ resolveWithObject: true });
-  await writeFile(path.join(OUT_DIR, `${name}.webp`), data);
-  return { src: `/img/hero/${name}.webp`, width: info.width, height: info.height };
-}
+const cutout = async (file, region) =>
+  (await cutoutFile(path.join(ASSETS_DIR, `${file}.png`), region)).image;
 
 async function luminanceToAlpha(file, region) {
-  const { data, info } = await sharp(path.join(SRC_DIR, `${file}.png`))
+  const { data, info } = await sharp(path.join(ASSETS_DIR, `${file}.png`))
     .extract(region)
     .greyscale()
     .extractChannel(0)
@@ -66,8 +58,6 @@ async function luminanceToAlpha(file, region) {
     .toBuffer();
 }
 
-await mkdir(OUT_DIR, { recursive: true });
-
 const whole = await write("panettone-inteiro", await cutout("panettone-inteiro"), {
   height: LOAF_HEIGHT,
 });
@@ -75,7 +65,7 @@ const cut = await write("panettone-metades", await cutout("panettone-metades"), 
   height: LOAF_HEIGHT,
 });
 const bow = await write("laco", await cutout("laco-novo"), { width: BOW_WIDTH });
-const texture = await write("textura-caixa", path.join(SRC_DIR, "textura-caixa.png"), {
+const texture = await write("textura-caixa", path.join(ASSETS_DIR, "textura-caixa.png"), {
   width: TEXTURE_WIDTH,
 });
 const ribbon = await cutout("fita");

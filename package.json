@@ -9,7 +9,8 @@
     "lint": "eslint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "images:download": "node scripts/download-images.mjs"
+    "images:download": "node scripts/download-images.mjs",
+    "images:process": "node scripts/process-hero-art.mjs && node scripts/process-team-art.mjs && node scripts/process-fermentation-art.mjs && node scripts/process-catalog-art.mjs && node scripts/process-card-art.mjs && prettier --write src/data"
   },
   "packageManager": "pnpm@10.13.1",
   "dependencies": {

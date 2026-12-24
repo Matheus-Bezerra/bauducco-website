@@ -2,17 +2,13 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { PRODUCTS_DIR, ROOT } from "./images.mjs";
 import { LOGO, PRODUCTS } from "./images-manifest.mjs";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const OUT_DIR = path.join(ROOT, "public/img/products");
 const CREDITS = path.join(ROOT, "public/img/CREDITS.md");
-const GENERATED = path.join(ROOT, "src/data/product-images.generated.ts");
-const REPORT = path.join(OUT_DIR, "report.json");
+const REPORT = path.join(PRODUCTS_DIR, "report.json");
 const UA = "bauducco-concept-portfolio/1.0 (image fetch for an independent study project)";
-const WIDTHS = [640, 960, 1440];
 const DELAY_MS = 1100;
 
 const args = process.argv.slice(2);
@@ -48,22 +44,14 @@ function extensionOf(type, url) {
   return match ? match[1].toLowerCase().replace("jpeg", "jpg") : "jpg";
 }
 
-async function processImage(product, file, buf, ext) {
-  const dir = path.join(OUT_DIR, product.id);
+async function saveImage(product, file, buf, ext) {
+  const dir = path.join(PRODUCTS_DIR, product.id);
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, `${file.name}.${ext}`), buf);
   const meta = await sharp(buf).metadata();
   const stats = await sharp(buf).stats();
   const alpha = Boolean(meta.hasAlpha) && !stats.isOpaque;
-  const widths = WIDTHS.filter((w) => w <= meta.width);
-  if (widths.length === 0) widths.push(meta.width);
-  for (const w of widths) {
-    await sharp(buf)
-      .resize({ width: w, withoutEnlargement: true })
-      .webp({ quality: 82, alphaQuality: 90 })
-      .toFile(path.join(dir, `${file.name}-${w}.webp`));
-  }
-  return { width: meta.width, height: meta.height, alpha, widths, ext };
+  return { width: meta.width, height: meta.height, alpha, ext };
 }
 
 async function loadReport() {
@@ -71,34 +59,8 @@ async function loadReport() {
 }
 
 async function writeOutputs(report) {
-  await mkdir(OUT_DIR, { recursive: true });
+  await mkdir(PRODUCTS_DIR, { recursive: true });
   await writeFile(REPORT, JSON.stringify(report, null, 2) + "\n");
-
-  const byProduct = new Map();
-  for (const entry of Object.values(report)) {
-    if (entry.status !== "ok" || !entry.productId) continue;
-    const list = byProduct.get(entry.productId) ?? [];
-    list.push(entry);
-    byProduct.set(entry.productId, list);
-  }
-
-  const blocks = [...byProduct.entries()]
-    .map(([productId, entries]) => {
-      const items = entries
-        .map((e) => {
-          const max = Math.max(...e.widths);
-          const height = Math.round((e.height * max) / e.width);
-          return `    {\n      name: "${e.name}",\n      src: "/img/products/${productId}/${e.name}-${max}.webp",\n      width: ${max},\n      height: ${height},\n      alt: ${JSON.stringify(`${e.full}, ${e.name.replace("-", " ")}`)},\n      widths: [${e.widths.join(", ")}],\n      alpha: ${e.alpha},\n    },`;
-        })
-        .join("\n");
-      return `  "${productId}": [\n${items}\n  ],`;
-    })
-    .join("\n");
-
-  await writeFile(
-    GENERATED,
-    `import type { GeneratedImage } from "./types";\n\nexport const PRODUCT_IMAGES: Record<string, GeneratedImage[]> = {\n${blocks}\n};\n`,
-  );
 
   const rows = Object.values(report)
     .filter((e) => e.productId)
@@ -123,8 +85,8 @@ async function writeOutputs(report) {
 Projeto conceitual independente para estudo e portfólio. Sem vínculo ou aprovação da Bauducco.
 As fotos e o logo pertencem aos respectivos titulares. Uso provisório no protótipo de portfólio:
 **permissão de uso ainda a verificar antes de qualquer publicação** (site em \`noindex\`).
-Tratamento: apenas redimensionamento e compressão (webp). O arquivo original de cada foto fica intacto em
-public/img/products/{produto}/{nome}.{ext}. Consulta feita em ${today}.
+O arquivo original de cada foto fica intacto em assets/products/{produto}/{nome}.{ext}, fora do que o site publica.
+Consulta feita em ${today}.
 
 ## Fotos de produto (loja oficial)
 
@@ -160,7 +122,7 @@ async function main() {
           console.log(`– ${key}: ${status}`);
           continue;
         }
-        const info = await processImage(product, file, buf, extensionOf(type, file.url));
+        const info = await saveImage(product, file, buf, extensionOf(type, file.url));
         report[key] = { ...base, status: "ok", ...info };
         console.log(
           `✓ ${key} (${info.width}×${info.height}, ${info.alpha ? "transparente" : "fundo sólido"})`,

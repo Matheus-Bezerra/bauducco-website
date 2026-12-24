@@ -1,14 +1,11 @@
 #!/usr/bin/env node
-import { mkdir, writeFile } from "node:fs/promises";
+import { writeFile } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { ASSETS_DIR, PRODUCTS_DIR, ROOT, webpWriter } from "./images.mjs";
 import { cutout } from "./cutout.mjs";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SRC_DIR = path.join(ROOT, "assets-src");
-const PRODUCTS_DIR = path.join(ROOT, "public/img/products");
-const OUT_DIR = path.join(ROOT, "public/img/teams");
+const save = webpWriter("teams");
 const GENERATED = path.join(ROOT, "src/data/team-art.generated.ts");
 
 const BIT_SIZE = 256;
@@ -27,19 +24,10 @@ const BOXES = [
   { team: "chocottone", source: "chocottone-908g/capa.jpg", alt: "Caixa do Chocottone 908g" },
 ];
 
-async function write(name, image, resize) {
-  const { data, info } = await sharp(image)
-    .resize(resize)
-    .webp({ quality: 88, alphaQuality: 100, effort: 5 })
-    .toBuffer({ resolveWithObject: true });
-  await writeFile(path.join(OUT_DIR, `${name}.webp`), data);
-  return { src: `/img/teams/${name}.webp`, width: info.width, height: info.height };
-}
+const write = (name, image, resize) => save(name, sharp(image).resize(resize));
 
-await mkdir(OUT_DIR, { recursive: true });
-
-const reference = await cutout(path.join(SRC_DIR, "panettone-metades.png"));
-const chocolate = await cutout(path.join(SRC_DIR, "chocottone-metades.png"));
+const reference = await cutout(path.join(ASSETS_DIR, "panettone-metades.png"));
+const chocolate = await cutout(path.join(ASSETS_DIR, "chocottone-metades.png"));
 for (const side of ["left", "top", "width", "height"]) {
   const drift = Math.abs(reference.bounds[side] - chocolate.bounds[side]);
   if (drift > MAX_DRIFT) throw new Error(`chocottone desalinhado em ${side}: ${drift}px`);
@@ -50,7 +38,7 @@ const loaf = await write("chocottone-metades", chocolate.image, {
   fit: "fill",
 });
 
-const sheet = path.join(SRC_DIR, "gotas-chocolate.png");
+const sheet = path.join(ASSETS_DIR, "gotas-chocolate.png");
 const { width, height } = await sharp(sheet).metadata();
 const bits = {};
 for (const { kind, file, column, row } of BITS) {

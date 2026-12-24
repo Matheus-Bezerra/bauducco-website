@@ -1,13 +1,11 @@
 #!/usr/bin/env node
-import { mkdir, writeFile } from "node:fs/promises";
+import { writeFile } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { ASSETS_DIR, ROOT, webpWriter } from "./images.mjs";
 import { cutout } from "./cutout.mjs";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SRC_DIR = path.join(ROOT, "assets-src");
-const OUT_DIR = path.join(ROOT, "public/img/fermentation");
+const write = webpWriter("fermentation");
 const GENERATED = path.join(ROOT, "src/data/fermentation-art.generated.ts");
 
 const SOURCE_SIZE = 1254;
@@ -28,16 +26,8 @@ const MOLDS = [
   { key: "baked", source: "panettone-inteiro", output: "panettone-pronto" },
 ];
 
-async function write(name, image) {
-  const { data, info } = await image
-    .webp({ quality: 88, alphaQuality: 100, effort: 5 })
-    .toBuffer({ resolveWithObject: true });
-  await writeFile(path.join(OUT_DIR, `${name}.webp`), data);
-  return { src: `/img/fermentation/${name}.webp`, width: info.width, height: info.height };
-}
-
 async function framed(source) {
-  const { image, bounds } = await cutout(path.join(SRC_DIR, `${source}.png`));
+  const { image, bounds } = await cutout(path.join(ASSETS_DIR, `${source}.png`));
   const placed = await sharp({
     create: {
       width: SOURCE_SIZE,
@@ -53,11 +43,9 @@ async function framed(source) {
   return { image: await sharp(placed).extract(MOLD_FRAME).png().toBuffer(), top };
 }
 
-await mkdir(OUT_DIR, { recursive: true });
-
 const stages = {};
 for (const { key, source } of DOUGHS) {
-  const { image } = await cutout(path.join(SRC_DIR, `${source}.png`));
+  const { image } = await cutout(path.join(ASSETS_DIR, `${source}.png`));
   stages[key] = {
     ...(await write(
       source,
@@ -83,7 +71,7 @@ const paper = await write(
   "forma",
   sharp(molded).composite([{ input: paperMask, blend: "dest-in" }]),
 );
-const strip = await sharp(path.join(SRC_DIR, "toalha-mesa.png")).extract(CLOTH).png().toBuffer();
+const strip = await sharp(path.join(ASSETS_DIR, "toalha-mesa.png")).extract(CLOTH).png().toBuffer();
 const mirrored = await sharp(strip).flop().toBuffer();
 const cloth = await write(
   "toalha",

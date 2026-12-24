@@ -12,16 +12,6 @@ export type VerifiedText = {
   verifiedAt: string;
 };
 
-export type GeneratedImage = {
-  name: string;
-  src: string;
-  width: number;
-  height: number;
-  alt: string;
-  widths: number[];
-  alpha: boolean;
-};
-
 export type HeroBitKind = "raisin" | "orange" | "citron" | "cherry";
 
 export type HeroBit = {
