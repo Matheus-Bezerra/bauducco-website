@@ -112,6 +112,7 @@ export function useHeroMotion(root: RefObject<HTMLElement | null>) {
         const bow = { untie: 0, pull: 0, fall: 0 };
         const hand = { x: 0, y: 0 };
         let holding = false;
+        let tapPull: gsap.core.Tween | undefined;
         let released = false;
         let ready = false;
         let scrollTrigger: ScrollTrigger | undefined;
@@ -154,7 +155,7 @@ export function useHeroMotion(root: RefObject<HTMLElement | null>) {
           gsap.set(q(".bow-tail-l"), { scale: 1 - ramp(amount, 0.1, 0.8), rotation: amount * 20 });
           gsap.set(q(".bow-tail-r"), {
             scale: 1 - ramp(bow.untie, 0, 0.3),
-            autoAlpha: pulling || released ? 0 : 1,
+            autoAlpha: released ? 0 : 1 - ramp(bow.pull, 0, 0.3),
           });
           gsap.set(q(".bow-sheen-mask"), { autoAlpha: amount > 0 ? 0 : 1 });
           gsap.set(pullButton, { visibility: amount >= 1 && !holding ? "hidden" : "visible" });
@@ -164,7 +165,7 @@ export function useHeroMotion(root: RefObject<HTMLElement | null>) {
               path: heldPath(),
               from: 0,
               to: 1,
-              width: ribbonWidth(),
+              width: ribbonWidth() * (0.4 + 0.6 * ramp(bow.pull, 0, 0.5)),
               twist: (t) => Math.sin(t * Math.PI) * (0.5 + bow.fall * 4),
             });
           } else if (!released && bow.untie > 0 && bow.untie < 1) {
@@ -607,7 +608,7 @@ export function useHeroMotion(root: RefObject<HTMLElement | null>) {
 
         let origin = { x: 0, y: 0 };
         let moved = false;
-        const available = () => ready && !released && bow.untie < 0.05;
+        const available = () => ready && !released && !tapPull?.isActive() && bow.untie < 0.05;
         const onDown = (event: PointerEvent) => {
           moved = false;
           if (!available() || event.button !== 0) return;
@@ -618,7 +619,7 @@ export function useHeroMotion(root: RefObject<HTMLElement | null>) {
           pullButton.setPointerCapture(event.pointerId);
         };
         const onMove = (event: PointerEvent) => {
-          if (!holding) return;
+          if (!holding || tapPull?.isActive()) return;
           const distance = Math.hypot(event.clientX - origin.x, event.clientY - origin.y);
           const tolerance =
             event.pointerType === "mouse" ? CLICK_TOLERANCE.mouse : CLICK_TOLERANCE.touch;
@@ -630,22 +631,21 @@ export function useHeroMotion(root: RefObject<HTMLElement | null>) {
         };
         const autoPull = safe(() => {
           if (!available()) return;
-          const rested = restHand();
-          hand.x = rested.x;
-          hand.y = rested.y;
+          hand.x = metrics.knot.x + metrics.size * 0.02;
+          hand.y = metrics.knot.y + metrics.size * 0.02;
           holding = true;
-          gsap.to(hand, {
+          tapPull = gsap.to(hand, {
             x: metrics.knot.x + metrics.size * 0.52,
             y: metrics.knot.y + metrics.size * 0.36,
-            duration: 0.55,
-            ease: "power2.in",
+            duration: 0.65,
+            ease: "power1.in",
             onUpdate: () => setHand(hand.x, hand.y),
             onComplete: release,
           });
         });
 
         const onUp = safe((event: PointerEvent) => {
-          if (!holding) return;
+          if (!holding || tapPull?.isActive()) return;
           holding = false;
           if (!moved) {
             if (event.type === "pointerup") autoPull();
