@@ -81,10 +81,7 @@ export function Hero() {
       style={themeStyle(THEMES.night)}
       className="hero relative h-[340svh] bg-bg text-fg motion-reduce:h-svh dk:h-[420svh]"
     >
-      <div
-        className="hero-frame sticky top-0 flex h-svh flex-col items-center overflow-hidden bg-[radial-gradient(ellipse_at_50%_62%,var(--bg2),var(--bg)_68%)] pt-24 pb-5 dk:pt-28 dk:pb-6"
-        style={{ "--w": "min(58svh, 82vw, 640px)" } as CSSProperties}
-      >
+      <div className="hero-frame sticky top-0 flex h-svh flex-col items-center overflow-hidden bg-[radial-gradient(ellipse_at_50%_62%,var(--bg2),var(--bg)_68%)] pt-24 pb-5 [--w:min(58svh,82vw,640px)] dk:pt-28 dk:pb-6 short:pt-16 short:pb-2 short:[--w:min(50svh,82vw)]">
         <div
           aria-hidden="true"
           className="hero-spot pointer-events-none absolute top-[62%] left-1/2 z-1 -mt-[70svh] -ml-[70svh] size-[140svh] bg-[radial-gradient(closest-side,rgb(253_183_26/0.5),rgb(242_140_0/0.2)_42%,transparent)]"
@@ -116,17 +113,17 @@ export function Hero() {
         <div className="hero-title relative z-40 grid px-(--gutter) text-center">
           <h1
             id="hero-titulo"
-            className="mx-auto max-w-[17ch] font-display text-title leading-display font-black tracking-display [grid-area:1/1]"
+            className="mx-auto max-w-[17ch] font-display text-title leading-display font-black tracking-display [grid-area:1/1] short:max-w-none short:text-2xl"
           >
             <Words text={HERO.title} className="title-word" />
           </h1>
-          <p className="mx-auto max-w-[17ch] self-center font-display text-title leading-display font-black tracking-display text-chocolate [grid-area:1/1]">
+          <p className="mx-auto max-w-[17ch] self-center font-display text-title leading-display font-black tracking-display text-chocolate [grid-area:1/1] short:max-w-none short:text-2xl">
             <Words text={HERO.reveal} className="reveal-word" />
           </p>
         </div>
 
         <div className="hero-area relative z-10 w-full flex-1">
-          <div className="hero-place absolute inset-x-0 bottom-0 flex justify-center max-dk:bottom-[8%]">
+          <div className="hero-place absolute inset-x-0 bottom-0 flex justify-center max-dk:bottom-[8%] short:bottom-0">
             <div className="hero-box-in">
               <div className="hero-shake">
                 <div className="hero-stage relative aspect-square w-(--w)" style={BOX_GEOMETRY}>
@@ -278,9 +275,9 @@ export function Hero() {
           className="ribbon-front pointer-events-none absolute inset-0 z-33 size-full"
         />
 
-        <p className="hero-hint relative z-40 mt-3 flex flex-col items-center gap-2 text-label font-semibold tracking-[0.14em] text-fg/80 uppercase motion-reduce:invisible">
+        <p className="hero-hint relative z-40 mt-3 flex flex-col items-center gap-2 text-label font-semibold tracking-[0.14em] text-fg/80 uppercase motion-reduce:invisible short:mt-1 short:gap-1">
           {HERO.hint}
-          <span aria-hidden="true" className="block h-6 w-px overflow-hidden bg-fg/15">
+          <span aria-hidden="true" className="block h-6 w-px overflow-hidden bg-fg/15 short:h-3">
             <span className="block size-full animate-hint bg-fg" />
           </span>
         </p>
