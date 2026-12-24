@@ -16,7 +16,7 @@ const KNOT = { x: 0.5, y: 0.274 } as const;
 const LOAF = { height: 1.15, inBox: 0.54, bottom: 0.97 } as const;
 const PULL_DISTANCE = 0.62;
 const PULL_RELEASE = 0.55;
-const CLICK_TOLERANCE = 6;
+const CLICK_TOLERANCE = { mouse: 6, touch: 24 } as const;
 const OPEN_SECONDS = 8.5;
 const FOCUS = "50% 56%";
 
@@ -620,16 +620,37 @@ export function useHeroMotion(root: RefObject<HTMLElement | null>) {
         const onMove = (event: PointerEvent) => {
           if (!holding) return;
           const distance = Math.hypot(event.clientX - origin.x, event.clientY - origin.y);
-          if (!moved && distance < CLICK_TOLERANCE) return;
+          const tolerance =
+            event.pointerType === "mouse" ? CLICK_TOLERANCE.mouse : CLICK_TOLERANCE.touch;
+          if (!moved && distance < tolerance) return;
           moved = true;
           const box = frame.getBoundingClientRect();
           setHand(event.clientX - box.left, event.clientY - box.top);
           if (bow.pull >= 1) release();
         };
-        const onUp = safe(() => {
+        const autoPull = safe(() => {
+          if (!available()) return;
+          const rested = restHand();
+          hand.x = rested.x;
+          hand.y = rested.y;
+          holding = true;
+          gsap.to(hand, {
+            x: metrics.knot.x + metrics.size * 0.52,
+            y: metrics.knot.y + metrics.size * 0.36,
+            duration: 0.55,
+            ease: "power2.in",
+            onUpdate: () => setHand(hand.x, hand.y),
+            onComplete: release,
+          });
+        });
+
+        const onUp = safe((event: PointerEvent) => {
           if (!holding) return;
           holding = false;
-          if (!moved) return;
+          if (!moved) {
+            if (event.type === "pointerup") autoPull();
+            return;
+          }
           if (bow.pull >= PULL_RELEASE) {
             release();
             return;
@@ -645,21 +666,9 @@ export function useHeroMotion(root: RefObject<HTMLElement | null>) {
             },
           });
         });
-        const onClick = safe(() => {
-          if (moved || !available()) return;
-          const rested = restHand();
-          hand.x = rested.x;
-          hand.y = rested.y;
-          holding = true;
-          gsap.to(hand, {
-            x: metrics.knot.x + metrics.size * 0.52,
-            y: metrics.knot.y + metrics.size * 0.36,
-            duration: 0.55,
-            ease: "power2.in",
-            onUpdate: () => setHand(hand.x, hand.y),
-            onComplete: release,
-          });
-        });
+        const onClick = (event: MouseEvent) => {
+          if (event.detail === 0) autoPull();
+        };
 
         let shaking: gsap.core.Tween | null = null;
         const onShake = safe(() => {

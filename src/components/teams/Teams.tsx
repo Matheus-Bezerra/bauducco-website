@@ -2,7 +2,7 @@
 
 import { useRef, type CSSProperties } from "react";
 import { BowArt } from "@/components/hero/HeroArt";
-import { ArrowUpRightIcon, ChevronIcon } from "@/components/Icons";
+import { ArrowUpRightIcon } from "@/components/Icons";
 import { Magnetic } from "@/components/Magnetic";
 import { Words } from "@/components/Words";
 import { HERO_ART } from "@/data/hero-art.generated";
@@ -222,12 +222,6 @@ export function Teams() {
           <div className="team-bow size-full origin-[50%_33.6%]">
             <BowArt />
           </div>
-          <span className="team-chevron absolute top-[34%] -left-8 -mt-3">
-            <ChevronIcon className="team-nudge-left size-6 [transform:rotate(180deg)] text-chocolate" />
-          </span>
-          <span className="team-chevron absolute top-[34%] -right-8 -mt-3">
-            <ChevronIcon className="team-nudge-right size-6 text-cream" />
-          </span>
           {TEAM_ORDER.map((team, index) => (
             <span
               key={team}

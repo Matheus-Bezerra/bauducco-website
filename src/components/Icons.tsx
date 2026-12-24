@@ -12,16 +12,3 @@ export function ArrowUpRightIcon({ className = "" }: IconProps) {
     </svg>
   );
 }
-
-export function ChevronIcon({ className = "" }: IconProps) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      focusable="false"
-      className={`fill-none stroke-current stroke-3 ${className}`}
-    >
-      <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
