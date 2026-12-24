@@ -16,6 +16,7 @@ const KNOT = { x: 0.5, y: 0.274 } as const;
 const LOAF = { height: 1.15, inBox: 0.54, bottom: 0.97 } as const;
 const PULL_DISTANCE = 0.62;
 const PULL_RELEASE = 0.55;
+const REARM_AFTER = 0.05;
 const CLICK_TOLERANCE = { mouse: 6, touch: 24 } as const;
 const OPEN_SECONDS = 8.5;
 const FOCUS = "50% 56%";
@@ -114,6 +115,7 @@ export function useHeroMotion(root: RefObject<HTMLElement | null>) {
         let holding = false;
         let tapPull: gsap.core.Tween | undefined;
         let released = false;
+        let leftTop = false;
         let ready = false;
         let scrollTrigger: ScrollTrigger | undefined;
 
@@ -203,8 +205,10 @@ export function useHeroMotion(root: RefObject<HTMLElement | null>) {
               scrub: 0.6,
               invalidateOnRefresh: true,
               onUpdate: (self) => {
-                if (self.progress < 0.004 && self.direction === -1 && released) {
+                if (self.progress > REARM_AFTER) leftTop = true;
+                if (released && leftTop && self.progress < 0.004 && self.direction === -1) {
                   released = false;
+                  leftTop = false;
                   bow.fall = 0;
                   bow.pull = 0;
                   renderBow();
@@ -588,6 +592,7 @@ export function useHeroMotion(root: RefObject<HTMLElement | null>) {
         const release = safe(() => {
           holding = false;
           released = true;
+          leftTop = false;
           pullButton.blur();
           gsap.to(bow, { fall: 1, duration: 0.95, ease: "power1.in", onUpdate: renderBow });
           if (!scrollTrigger) return;
