@@ -1,6 +1,7 @@
 "use client";
 
 import type { RefObject } from "react";
+import { setDarkSpan } from "@/lib/dark-span";
 import { gsap, MQ, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { glideTo } from "@/lib/scroll-lock";
 import { createDoughCanvas, doughShape, type DoughCanvas } from "./dough-canvas";
@@ -11,6 +12,7 @@ const POKE_SPRING = { stiffness: 150, damping: 11 } as const;
 const LEAN_SPRING = { stiffness: 120, damping: 10 } as const;
 const POKE_DEPTH = { hover: 0.28, press: 0.95 } as const;
 const TAP_SECONDS = 0.16;
+const OVEN_TOP_SHARE = 0.31;
 const MAX_FRAME = 1 / 30;
 const STAGE_STEPS = [0, 1, 3, 4] as const;
 
@@ -77,6 +79,7 @@ export function useFermentationMotion(root: RefObject<HTMLElement | null>) {
         let lastX = 0;
         let size = { width: 0, unit: 0, floor: 0, travel: 0 };
         let marks: number[] = [];
+        let ovenTop = { from: 0, to: 0 };
 
         const measure = () => {
           if (!frame.clientWidth) return;
@@ -105,6 +108,9 @@ export function useFermentationMotion(root: RefObject<HTMLElement | null>) {
           const title = span(".dough-title");
           const quote = span(".dough-quote");
           const oven = span(".dough-oven");
+          const ovenMiddle = (oven.start + oven.end) / 2;
+          const ovenReach = ((oven.end - oven.start) / 2) * OVEN_TOP_SHARE;
+          ovenTop = { from: ovenMiddle - ovenReach, to: ovenMiddle + ovenReach };
           marks = [
             title.start + (title.end - title.start) * 0.22,
             quote.start,
@@ -132,7 +138,9 @@ export function useFermentationMotion(root: RefObject<HTMLElement | null>) {
           clamp(0, 1, (marks[5] + size.width * 0.25 - x) / (size.width * 0.4));
 
         const apply = () => {
-          setTrack(-progress * size.travel);
+          const shift = progress * size.travel;
+          setTrack(-shift);
+          setDarkSpan(section.id, { from: ovenTop.from - shift, to: ovenTop.to - shift });
           const step = stepAt(progress * size.travel);
           const next = step < 0.5 ? 0 : step < 2 ? 1 : step < 3.98 ? 2 : 3;
           if (next === current) return;
@@ -361,6 +369,7 @@ export function useFermentationMotion(root: RefObject<HTMLElement | null>) {
             element.style.transform = "";
           });
           painter?.destroy();
+          setDarkSpan(section.id, null);
         };
       });
     },
