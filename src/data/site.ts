@@ -14,11 +14,6 @@ export const NAV = {
   label: "Principal",
   home: "Bauducco Natal, voltar ao início",
   homeHref: "#inicio",
-  links: [
-    { label: "Panettone e Chocottone", href: "#times", compact: false },
-    { label: "Fermentação natural", href: "#fermentacao", compact: false },
-    { label: "Produtos", href: "#catalogo", compact: true },
-  ],
   cta: { label: "Monte seu cartão", href: "#cartao" },
 } as const;
 

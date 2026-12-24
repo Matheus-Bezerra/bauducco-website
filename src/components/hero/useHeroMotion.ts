@@ -148,15 +148,15 @@ export function useHeroMotion(root: RefObject<HTMLElement | null>) {
           const pulling = holding || bow.pull > 0.01 || bow.fall > 0;
           const loops = 1 - ramp(amount, 0, 0.72);
           const knotScale = 1 - ramp(amount, 0.7, 1);
-          gsap.set(".bow-loop-l", { scale: loops, rotation: -amount * 14 });
-          gsap.set(".bow-loop-r", { scale: loops, rotation: amount * 14 });
-          gsap.set(".bow-knot", { scale: knotScale, rotation: amount * 30 });
-          gsap.set(".bow-tail-l", { scale: 1 - ramp(amount, 0.1, 0.8), rotation: amount * 20 });
-          gsap.set(".bow-tail-r", {
+          gsap.set(q(".bow-loop-l"), { scale: loops, rotation: -amount * 14 });
+          gsap.set(q(".bow-loop-r"), { scale: loops, rotation: amount * 14 });
+          gsap.set(q(".bow-knot"), { scale: knotScale, rotation: amount * 30 });
+          gsap.set(q(".bow-tail-l"), { scale: 1 - ramp(amount, 0.1, 0.8), rotation: amount * 20 });
+          gsap.set(q(".bow-tail-r"), {
             scale: 1 - ramp(bow.untie, 0, 0.3),
             autoAlpha: pulling || released ? 0 : 1,
           });
-          gsap.set(".bow-sheen-mask", { autoAlpha: amount > 0 ? 0 : 1 });
+          gsap.set(q(".bow-sheen-mask"), { autoAlpha: amount > 0 ? 0 : 1 });
           gsap.set(pullButton, { visibility: amount >= 1 && !holding ? "hidden" : "visible" });
 
           if (pulling && bow.fall < 1) {

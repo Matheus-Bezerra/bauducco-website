@@ -5,6 +5,7 @@ import { createPath, createRibbonPainter } from "@/components/hero/ribbon";
 import { HERO_ART } from "@/data/hero-art.generated";
 import { TEAMS } from "@/data/teams";
 import type { TeamId } from "@/data/types";
+import { setDarkSpan } from "@/lib/dark-span";
 import { gsap, MQ, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { setGuest } from "@/lib/guest";
 import { createRibbonChain, type Grip } from "./ribbon-chain";
@@ -97,6 +98,7 @@ export function useTeamsMotion(root: RefObject<HTMLElement | null>) {
           const right = grip.x + (Math.max(width, grip.x) * 1.02 - grip.x) * ribbon.spread;
           top.style.clipPath = `polygon(${left.join(",")},${right.toFixed(1)}px ${(height * 1.08).toFixed(1)}px,${right.toFixed(1)}px ${(-height * 0.08).toFixed(1)}px)`;
           top.style.visibility = ribbon.spread > 0 ? "visible" : "hidden";
+          setDarkSpan(section.id, ribbon.spread > 0 ? { from: path.at(0.05).x, to: right } : null);
 
           painter.draw({
             path,
@@ -487,6 +489,7 @@ export function useTeamsMotion(root: RefObject<HTMLElement | null>) {
           top.style.visibility = "";
           frame.style.cursor = "";
           painter.clear();
+          setDarkSpan(section.id, null);
         };
       });
     },

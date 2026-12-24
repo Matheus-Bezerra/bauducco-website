@@ -40,7 +40,7 @@ e pode seguir para a loja oficial. Sem som automático.
 
 - Conteúdo tipado em src/data/; nada de texto, link ou número fixo em componente.
 - Sem preços.
-- Navbar flutuante com logo, links de seção e botão "Monte seu cartão". Sem contador e sem faixa no topo (retirados na F3).
+- Cabeçalho sem caixa: só o logo e o link "Monte seu cartão", com a cor conforme o fundo. Aparece depois que o presente abre, some ao descer e volta ao subir. Sem links de seção, sem contador e sem faixa no topo.
 - Animar só transform, opacity e clip-path; respeitar prefers-reduced-motion; 60 fps.
 - Manter robots noindex e o aviso de conceito (só no rodapé).
 
