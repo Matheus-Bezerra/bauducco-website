@@ -14,13 +14,24 @@ export const NAV = {
   label: "Principal",
   home: "Bauducco Natal, voltar ao início",
   homeHref: "#inicio",
-  cta: { label: "Monte seu cartão", short: "Seu cartão", href: "#cartao" },
+  links: [
+    { label: "Panettone e Chocottone", href: "#times", compact: false },
+    { label: "Fermentação natural", href: "#fermentacao", compact: false },
+    { label: "Produtos", href: "#catalogo", compact: true },
+  ],
+  cta: { label: "Monte seu cartão", href: "#cartao" },
 } as const;
 
 export const NOTICE = {
+  title: "Projeto conceitual",
   text: "Protótipo de portfólio: redesign conceitual independente, sem vínculo ou aprovação da Bauducco.",
   link: { label: "Site oficial", href: OFFICIAL.home },
   newTab: "(abre em nova aba)",
+} as const;
+
+export const FOOTER = {
+  credit: `Conceito por ${SITE.author} · ${SITE.handle}`,
+  rights: "Marcas e fotos pertencem aos respectivos titulares.",
 } as const;
 
 export const BRAND_LOGO = {

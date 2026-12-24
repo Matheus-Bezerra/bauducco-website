@@ -1,12 +1,5 @@
 import type { SectionStub } from "./types";
 
-export const HERO_STUB: SectionStub = {
-  id: "inicio",
-  title: "O Natal começa quando abre o panettone.",
-  note: "O hero com a caixa de presente chega na F3.",
-  theme: "cream",
-};
-
 export const SECTION_STUBS: SectionStub[] = [
   {
     id: "times",

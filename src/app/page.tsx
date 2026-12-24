@@ -1,20 +1,12 @@
-import { HERO_STUB, SECTION_STUBS } from "@/data/sections";
+import { Hero } from "@/components/hero/Hero";
+import { SECTION_STUBS } from "@/data/sections";
 import { THEMES } from "@/data/themes";
 import { themeStyle } from "@/lib/theme";
 
 export default function Home() {
   return (
     <>
-      <section
-        id={HERO_STUB.id}
-        style={themeStyle(THEMES[HERO_STUB.theme])}
-        className="grid min-h-svh place-content-center gap-6 bg-bg px-(--gutter) pt-28 text-center text-fg"
-      >
-        <h1 className="mx-auto max-w-[14ch] font-display text-display leading-display font-black tracking-display">
-          {HERO_STUB.title}
-        </h1>
-        <p className="mx-auto max-w-[48ch] text-lead text-fg/80">{HERO_STUB.note}</p>
-      </section>
+      <Hero />
       {SECTION_STUBS.map((section) => (
         <section
           key={section.id}

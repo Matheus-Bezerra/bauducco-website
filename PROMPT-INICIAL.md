@@ -5,8 +5,8 @@ Trabalhe em fases (F0 a F6). Ao fim de cada fase, pare, mostre o que mudou e pro
 Marcar [x] só quando eu aprovar a fatia e pedir o commit (o check entra no mesmo commit).
 - [x] F0 · Setup
 - [x] F1 · Imagens
-- [x] F2 · Estrutura + faixa de aviso + navbar
-- [ ] F3 · Hero
+- [x] F2 · Estrutura + navbar
+- [x] F3 · Hero
 - [ ] F4 · Time Panettone × Time Chocottone
 - [ ] F5 · Fermentação natural + catálogo
 - [ ] F6 · Monte seu cartão + rodapé
@@ -30,24 +30,22 @@ Logo (SVG): https://decoims.com/bauducco/22861635-0cb8-4fa5-9fd2-eb487db13d72/ba
 Faltando (Panettone 908g tradicional, fotos de miolo, frutas, gotas de chocolate): procure na loja oficial
 (lojabauducco.com.br) e, se não houver, na web, seguindo as prioridades do CLAUDE.md. Me mostre a lista antes de baixar.
 
-## F2 · Estrutura + faixa de aviso + navbar
-Faixa fixa no topo: "Protótipo de portfólio: redesign conceitual independente, sem vínculo ou aprovação da Bauducco."
-+ link para o site oficial. Navbar flutuante arredondada com o logo e o botão "Monte seu cartão".
-- Contagem para a ceia: um contador discreto na navbar ("faltam 2d 05h para a ceia") até 24/12 às 20h (horário de Brasília).
-  De 24/12 às 20h até 25/12, mostra "Feliz Natal!". A partir de 26/12, mostra "Boas festas". Datas em src/data.
+## F2 · Estrutura + navbar
+Navbar flutuante arredondada com o logo, os links "Panettone e Chocottone", "Fermentação natural" e "Produtos" e o botão
+"Monte seu cartão". No celular ficam o logo, "Produtos" e o botão. Sem faixa no topo e sem contador (retirados na F3).
+Aviso só no rodapé: "Protótipo de portfólio: redesign conceitual independente, sem vínculo ou aprovação da Bauducco."
++ link para o site oficial.
 
 ## F3 · HERO (a peça principal do reel)
-Seção pinada com ScrollTrigger (~300vh):
-1. Caixa de panettone amarela fechada no centro, título "O Natal começa quando abre o panettone." e um "Role para abrir" discreto.
-2. A caixa começa embrulhada como presente, com uma fita vermelha e um laço. O primeiro trecho do scroll DESFAZ o laço
-   (as pontas da fita se soltam e caem para os lados, com clip-path/transform) antes de qualquer outra coisa.
-3. Na sequência do scroll: a tampa abre em 3D (rotateX) → o panettone sobe de dentro da caixa → o panettone se PARTE AO MEIO
-   (as metades se afastam e giram levemente, revelando o miolo com frutas) → passas e frutas cristalizadas
-   "explodem" em parallax, com profundidades e velocidades diferentes → o título vira "Feito com fermentação natural."
-Peças em SVG por camadas (comentários "TROCAR:"), prontas para virar PNG recortado depois.
-Observação: na F3 pode ser que precisemos de imagens geradas por IA (metades do panettone com miolo, frutas e passas, gotas
-de chocolate, panettone inteiro, caixa em branco). Matheus gera no ChatGPT (prompts e regras na conversa da F1) e envia os
-PNGs; registrar em public/img/CREDITS.md como "gerada por IA". Avisar antes de começar a F3 quais peças fazem falta.
+Seção pinada (420svh no desktop, 340svh no celular), da noite chocolate ao creme:
+1. Abertura: uma fita vermelha cruza a tela escura, dá a volta na caixa e vira o laço. A luz acende e entra o título
+   "Abra o presente. A mesa está posta.", com a dica "Puxe o laço ou role para abrir".
+2. Puxar o laço (mouse, toque ou Enter) solta a fita e abre a caixa sozinha. O scroll faz o mesmo.
+3. Na sequência do scroll: a tampa abre em 3D → a luz sai da caixa → o panettone sobe com vapor → uma linha de luz o corta
+   e ele se PARTE AO MEIO, com migalhas e frutas em parallax → círculos dourado e creme varrem a tela → o título vira
+   "Feito com fermentação natural."
+Peças geradas por IA com aprovação, registradas em public/img/CREDITS.md. Originais em assets-src/, processados por
+scripts/process-hero-art.mjs.
 
 ## F4 · Time Panettone × Time Chocottone (divisor arrastável)
 Tela dividida: à esquerda, o panettone (fundo creme, passas e frutas flutuando); à direita, o chocottone (fundo chocolate,
@@ -64,7 +62,7 @@ Use os textos conferidos do CLAUDE.md e as fotos oficiais dos produtos.
 ## F6 · Monte seu cartão de Natal + rodapé
 - Campo "Seu nome" + escolha Time Panettone / Time Chocottone + 3 mensagens curtas. Preview ao vivo de um cartão 4:5
   (bom para stories) nas cores da marca. Botão "Baixar cartão" que gera um PNG via canvas.
-- Rodapé: neve sutil (canvas leve), "Feliz Natal" grande em Fraunces, crédito "Conceito por Matheus Bezerra ·
+- Rodapé (o aviso e o crédito já existem desde a F3; aqui ele é completado): neve sutil (canvas leve), "Feliz Natal" grande em Fraunces, crédito "Conceito por Matheus Bezerra ·
   @dev.matheusbezerra" e o aviso de conceito.
 
 Detalhes de qualidade em todas as fases: entrada de títulos com split por palavra, botões magnéticos, padrão gráfico

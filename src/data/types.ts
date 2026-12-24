@@ -22,28 +22,30 @@ export type GeneratedImage = {
   alpha: boolean;
 };
 
-export type CeiaUnit = "days" | "hours" | "minutes";
-
-export type CeiaCopy = {
-  calendar: {
-    month: number;
-    ceiaDay: number;
-    ceiaHour: number;
-    festasDay: number;
-    utcOffsetHours: number;
-  };
-  previewParam: string;
-  before: string;
-  after: string;
-  natal: string;
-  festas: string;
-  units: Record<CeiaUnit, string>;
-  spoken: Record<CeiaUnit, [string, string]> & { and: string };
-};
-
 export type SectionStub = {
   id: string;
   title: string;
   note: string;
   theme: "cream" | "gold" | "chocolate";
+};
+
+export type HeroBitKind = "raisin" | "orange" | "citron" | "cherry";
+
+export type HeroBit = {
+  kind: HeroBitKind;
+  x: number;
+  y: number;
+  rotate: number;
+  depth: 1 | 2 | 3;
+  size: number;
+  desktopOnly?: boolean;
+};
+
+export type HeroCrumb = {
+  art: number;
+  x: number;
+  lift: number;
+  rotate: number;
+  size: number;
+  delay: number;
 };

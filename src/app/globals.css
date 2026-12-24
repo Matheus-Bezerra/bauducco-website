@@ -42,13 +42,14 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-soft: cubic-bezier(0.65, 0, 0.35, 1);
 
-  --animate-roll: roll 0.7s var(--ease-out-expo) both;
-  --animate-spin-slow: spin 14s linear infinite;
+  --animate-hint: hint 1.8s var(--ease-soft) infinite;
 
-  @keyframes roll {
+  @keyframes hint {
     from {
-      transform: translateY(110%);
-      opacity: 0;
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(100%);
     }
   }
 }
@@ -109,6 +110,16 @@
   input,
   textarea {
     caret-color: var(--color-ribbon);
+  }
+}
+
+.reveal-word {
+  transform: translateY(110%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero[data-intro] :is(.hero-stage, .hero-title, .hero-hint) {
+    visibility: hidden;
   }
 }
 
