@@ -113,6 +113,8 @@
   }
 }
 
+@custom-variant short (@media (orientation: landscape) and (max-height: 500px));
+
 .reveal-word {
   transform: translateY(110%);
 }
