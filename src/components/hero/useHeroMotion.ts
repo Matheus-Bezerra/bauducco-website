@@ -17,8 +17,7 @@ const LOAF = { height: 1.15, inBox: 0.54, bottom: 0.97 } as const;
 const PULL_DISTANCE = 0.62;
 const PULL_RELEASE = 0.55;
 const CLICK_TOLERANCE = 6;
-const OPENED_AT = 0.5;
-const OPEN_SECONDS = 3.6;
+const OPEN_SECONDS = 8.5;
 const FOCUS = "50% 56%";
 
 const { clamp } = gsap.utils;
@@ -591,8 +590,7 @@ export function useHeroMotion(root: RefObject<HTMLElement | null>) {
           pullButton.blur();
           gsap.to(bow, { fall: 1, duration: 0.95, ease: "power1.in", onUpdate: renderBow });
           if (!scrollTrigger) return;
-          const { start, end } = scrollTrigger;
-          glideTo(start + (end - start) * OPENED_AT, OPEN_SECONDS);
+          glideTo(scrollTrigger.end, OPEN_SECONDS);
         });
 
         const setHand = (x: number, y: number) => {

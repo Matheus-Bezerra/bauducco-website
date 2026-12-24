@@ -1,5 +1,14 @@
 import type Lenis from "lenis";
 
+const GLIDE_EDGE = 0.12;
+
+function steadyEase(t: number) {
+  const speed = 1 / (1 - GLIDE_EDGE);
+  if (t < GLIDE_EDGE) return (speed * t * t) / (2 * GLIDE_EDGE);
+  if (t > 1 - GLIDE_EDGE) return 1 - (speed * (1 - t) ** 2) / (2 * GLIDE_EDGE);
+  return speed * (t - GLIDE_EDGE / 2);
+}
+
 let lenis: Lenis | null = null;
 let locked = false;
 
@@ -23,8 +32,5 @@ export function glideTo(top: number, duration: number) {
     window.scrollTo({ top, behavior: "smooth" });
     return;
   }
-  lenis.scrollTo(top, {
-    duration,
-    easing: (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2),
-  });
+  lenis.scrollTo(top, { duration, easing: steadyEase });
 }

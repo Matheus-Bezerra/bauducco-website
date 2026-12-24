@@ -40,7 +40,7 @@ Aviso só no rodapé: "Protótipo de portfólio: redesign conceitual independent
 Seção pinada (420svh no desktop, 340svh no celular), da noite chocolate ao creme:
 1. Abertura: uma fita vermelha cruza a tela escura, dá a volta na caixa e vira o laço. A luz acende e entra o título
    "Abra o presente. A mesa está posta.", com a dica "Puxe o laço ou role para abrir".
-2. Puxar o laço (mouse, toque ou Enter) solta a fita e abre a caixa sozinha. O scroll faz o mesmo.
+2. Puxar o laço (mouse, toque ou Enter) solta a fita e toca a cena inteira sozinha, até a frase final. O scroll faz o mesmo.
 3. Na sequência do scroll: a tampa abre em 3D → a luz sai da caixa → o panettone sobe com vapor → uma linha de luz o corta
    e ele se PARTE AO MEIO, com migalhas e frutas em parallax → círculos dourado e creme varrem a tela → o título vira
    "Feito com fermentação natural."
