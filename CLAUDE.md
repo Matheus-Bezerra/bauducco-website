@@ -16,7 +16,7 @@ Cada projeto apresenta uma INOVAÇÃO. Não repetir mecânicas dos projetos ante
 - Vero Latte: caixa que abre no scroll, padrão de picolés.
 - Monster: clicar na lata, seletor de 4 latas, "Raio-X" de números, palavra gigante em contorno, catálogo em faixas.
 Aqui as mecânicas novas são: laço que se puxa para abrir o presente e panettone que se parte ao meio no hero,
-divisor arrastável Panettone × Chocottone, scroll horizontal com a massa crescendo e gerador de cartão de Natal em PNG.
+fita arrastável que troca o recheio entre Panettone e Chocottone, scroll horizontal com a massa crescendo e gerador de cartão de Natal em PNG.
 Clima natalino integrado à experiência, nunca clip-art (nada de Papai Noel colado, gorro em tudo ou pisca-pisca):
 o destaque natalino é o laço de presente no hero, mais a neve sutil só no rodapé. Sem contador na navbar. Sem som automático.
 

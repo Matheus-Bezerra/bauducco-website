@@ -7,7 +7,7 @@ Marcar [x] só quando eu aprovar a fatia e pedir o commit (o check entra no mesm
 - [x] F1 · Imagens
 - [x] F2 · Estrutura + navbar
 - [x] F3 · Hero
-- [ ] F4 · Time Panettone × Time Chocottone
+- [x] F4 · Time Panettone × Time Chocottone
 - [ ] F5 · Fermentação natural + catálogo
 - [ ] F6 · Monte seu cartão + rodapé
 
@@ -47,11 +47,17 @@ Seção pinada (420svh no desktop, 340svh no celular), da noite chocolate ao cre
 Peças geradas por IA com aprovação, registradas em public/img/CREDITS.md. Originais em assets-src/, processados por
 scripts/process-hero-art.mjs.
 
-## F4 · Time Panettone × Time Chocottone (divisor arrastável)
-Tela dividida: à esquerda, o panettone (fundo creme, passas e frutas flutuando); à direita, o chocottone (fundo chocolate,
-gotas caindo). Uma alça central arrastável (mouse, touch, setas do teclado) revela mais de um lado. Passando de 70%,
-aquele lado "vence": o fundo toma a tela e aparece "Você é Time Panettone!" ou "Você é Time Chocottone!".
-Use os textos conferidos do CLAUDE.md e as fotos oficiais dos produtos.
+## F4 · Time Panettone × Time Chocottone (fita arrastável)
+Um só panettone partido no centro, continuação do hero, e uma fita de cetim vertical que o divide. À esquerda, fundo creme
+e miolo com frutas; à direita, fundo chocolate e miolo com gotas. Arrastar (mouse, toque ou setas do teclado) troca o
+recheio ao vivo, e a fita ondula com a velocidade.
+1. Entrada: a fita desce, o chocolate se abre e o título "Qual é o seu time?" se divide em volta dela.
+2. Dica escondida atrás da fita: "Arraste a fita" e "e escolha seu time". Perto de um lado surge "Quase Time Panettone…"
+   ou "Quase Time Chocottone…".
+3. Passando de 70%, o lado vence sozinho: a cor toma a tela, os recheios voam e entram "Você é Time Panettone!" ou "Você é
+   Time Chocottone!", a caixa oficial de 908 g, o texto conferido, "Ver na loja oficial" e "Trocar de time".
+Chocottone partido e gotas gerados por IA com aprovação, registrados em public/img/CREDITS.md. Originais em assets-src/,
+processados por scripts/process-team-art.mjs.
 
 ## F5 · Fermentação natural (scroll horizontal) + catálogo
 - Painéis horizontais pinados: Massa → Fermentação → Forno → Mesa. Uma massa em SVG cresce com o scroll até virar

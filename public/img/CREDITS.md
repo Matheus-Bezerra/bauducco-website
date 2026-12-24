@@ -48,3 +48,20 @@ recorte e compressão em scripts/process-hero-art.mjs. São ilustrações: não 
 | fruta-passa.webp, fruta-laranja.webp, fruta-cidra.webp, fruta-cereja.webp | Frutas | gerada por IA |
 | migalha-1.webp a migalha-8.webp | Migalhas de massa | gerada por IA |
 | vapor.webp | Vapor | gerada por IA |
+
+Geradas com o Codex a pedido de Matheus Bezerra, com aprovação dele, em 2026-12-23, para a seção dos times. Originais em
+assets-src/, recorte e compressão em scripts/process-team-art.mjs. São ilustrações: não representam o produto real.
+
+| Arquivo em /img/teams/ | Conteúdo | Origem |
+|---|---|---|
+| chocottone-metades.webp | Chocottone partido ao meio, editado a partir de panettone-metades | gerada por IA |
+| gota-1.webp, gota-2.webp, gota-3.webp, pedaco-chocolate.webp | Gotas e pedaço de chocolate | gerada por IA |
+
+## Recortes das fotos oficiais
+
+Só o fundo branco foi removido (scripts/process-team-art.mjs); a embalagem não foi alterada.
+
+| Arquivo em /img/teams/ | Foto de origem |
+|---|---|
+| caixa-panettone.webp | /img/products/panettone-908g/vista-2.jpg |
+| caixa-chocottone.webp | /img/products/chocottone-908g/capa.jpg |

@@ -2,12 +2,6 @@ import type { SectionStub } from "./types";
 
 export const SECTION_STUBS: SectionStub[] = [
   {
-    id: "times",
-    title: "Time Panettone × Time Chocottone",
-    note: "O divisor arrastável chega na F4.",
-    theme: "chocolate",
-  },
-  {
     id: "fermentacao",
     title: "Fermentação natural",
     note: "O scroll horizontal com a massa crescendo chega na F5.",

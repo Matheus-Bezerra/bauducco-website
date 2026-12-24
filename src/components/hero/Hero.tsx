@@ -1,6 +1,7 @@
 "use client";
 
-import { Fragment, useRef, type CSSProperties } from "react";
+import { useRef, type CSSProperties } from "react";
+import { Words } from "@/components/Words";
 import { HERO, HERO_BITS, HERO_CRUMBS } from "@/data/hero";
 import { HERO_ART } from "@/data/hero-art.generated";
 import { THEMES } from "@/data/themes";
@@ -36,17 +37,6 @@ const BOX_GEOMETRY = {
   "--ribbon": "calc(var(--w) * 0.07)",
 } as CSSProperties;
 const BOX_VIEW = "perspective-[calc(var(--w)*2.4)] perspective-origin-[50%_-45%]";
-
-function Words({ text, className }: { text: string; className: string }) {
-  return text.split(" ").map((word, index) => (
-    <Fragment key={`${word}-${index}`}>
-      {index > 0 && " "}
-      <span className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em]">
-        <span className={`inline-block ${className}`}>{word}</span>
-      </span>
-    </Fragment>
-  ));
-}
 
 function BitLayer({ depth }: { depth: 1 | 2 | 3 }) {
   return (

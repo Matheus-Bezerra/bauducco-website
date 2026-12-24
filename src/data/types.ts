@@ -49,3 +49,31 @@ export type HeroCrumb = {
   size: number;
   delay: number;
 };
+
+export type TeamId = "panettone" | "chocottone";
+
+export type TeamBitKind =
+  "raisin" | "orange" | "citron" | "cherry" | "drop1" | "drop2" | "drop3" | "chunk";
+
+export type TeamBit = {
+  kind: TeamBitKind;
+  x: number;
+  y: number;
+  rotate: number;
+  depth: 1 | 2 | 3;
+  size: number;
+  desktopOnly?: boolean;
+};
+
+export type Team = {
+  id: TeamId;
+  product: string;
+  name: [string, string];
+  almost: string;
+  result: string;
+  text: VerifiedText;
+  store: string;
+  theme: "cream" | "chocolate";
+  bits: TeamBit[];
+  burst: TeamBitKind[];
+};

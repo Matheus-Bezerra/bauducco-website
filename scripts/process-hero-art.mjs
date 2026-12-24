@@ -3,13 +3,13 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { cutout as cutoutFile } from "./cutout.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC_DIR = path.join(ROOT, "assets-src");
 const OUT_DIR = path.join(ROOT, "public/img/hero");
 const GENERATED = path.join(ROOT, "src/data/hero-art.generated.ts");
 
-const WHITE_THRESHOLD = 232;
 const LOAF_HEIGHT = 1080;
 const BOW_WIDTH = 900;
 const TEXTURE_WIDTH = 1200;
@@ -38,95 +38,8 @@ const BITS = [
   { kind: "cherry", file: "fruta-cereja", alt: "Cereja cristalizada" },
 ];
 
-async function cutout(file, region) {
-  const source = sharp(path.join(SRC_DIR, `${file}.png`));
-  const { data, info } = await (region ? source.extract(region) : source)
-    .ensureAlpha()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-  const { width, height } = info;
-  const total = width * height;
-  const isWhite = (index) =>
-    Math.min(data[index * 4], data[index * 4 + 1], data[index * 4 + 2]) >= WHITE_THRESHOLD;
-
-  const background = new Uint8Array(total);
-  const queue = new Int32Array(total);
-  let head = 0;
-  let tail = 0;
-  const push = (index) => {
-    if (background[index] || !isWhite(index)) return;
-    background[index] = 1;
-    queue[tail++] = index;
-  };
-  for (let x = 0; x < width; x++) {
-    push(x);
-    push((height - 1) * width + x);
-  }
-  for (let y = 0; y < height; y++) {
-    push(y * width);
-    push(y * width + width - 1);
-  }
-  while (head < tail) {
-    const index = queue[head++];
-    const x = index % width;
-    if (x > 0) push(index - 1);
-    if (x < width - 1) push(index + 1);
-    if (index >= width) push(index - width);
-    if (index < total - width) push(index + width);
-  }
-
-  const solid = new Uint8Array(total);
-  for (let y = 1; y < height - 1; y++) {
-    for (let x = 1; x < width - 1; x++) {
-      const index = y * width + x;
-      const inside =
-        !background[index] &&
-        !background[index - 1] &&
-        !background[index + 1] &&
-        !background[index - width] &&
-        !background[index + width];
-      solid[index] = inside ? 255 : 0;
-    }
-  }
-
-  const blurred = await sharp(Buffer.from(solid), { raw: { width, height, channels: 1 } })
-    .blur(0.9)
-    .extractChannel(0)
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-  const softAlpha = blurred.data;
-  if (softAlpha.length !== total) throw new Error(`alpha com tamanho inesperado em ${file}`);
-
-  const out = Buffer.alloc(total * 4);
-  let minX = width;
-  let minY = height;
-  let maxX = 0;
-  let maxY = 0;
-  for (let index = 0; index < total; index++) {
-    const alpha = softAlpha[index] / 255;
-    const base = index * 4;
-    if (alpha > 0.02) {
-      for (let channel = 0; channel < 3; channel++) {
-        const value = (data[base + channel] - 255 * (1 - alpha)) / alpha;
-        out[base + channel] = Math.max(0, Math.min(255, Math.round(value)));
-      }
-      if (softAlpha[index] > 8) {
-        const x = index % width;
-        const y = (index - x) / width;
-        if (x < minX) minX = x;
-        if (x > maxX) maxX = x;
-        if (y < minY) minY = y;
-        if (y > maxY) maxY = y;
-      }
-    }
-    out[base + 3] = softAlpha[index];
-  }
-
-  return sharp(out, { raw: { width, height, channels: 4 } })
-    .extract({ left: minX, top: minY, width: maxX - minX + 1, height: maxY - minY + 1 })
-    .png()
-    .toBuffer();
-}
+const cutout = async (file, region) =>
+  (await cutoutFile(path.join(SRC_DIR, `${file}.png`), region)).image;
 
 async function write(name, image, resize) {
   const pipeline = sharp(image).resize({ ...resize, withoutEnlargement: true });

@@ -1,4 +1,5 @@
 import { Hero } from "@/components/hero/Hero";
+import { Teams } from "@/components/teams/Teams";
 import { SECTION_STUBS } from "@/data/sections";
 import { THEMES } from "@/data/themes";
 import { themeStyle } from "@/lib/theme";
@@ -7,6 +8,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Teams />
       {SECTION_STUBS.map((section) => (
         <section
           key={section.id}
