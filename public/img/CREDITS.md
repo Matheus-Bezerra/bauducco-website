@@ -68,6 +68,17 @@ recorte e compressão em scripts/process-fermentation-art.mjs. São ilustraçõe
 | panettone-pronto.webp | O mesmo panettone-inteiro do hero, em outro enquadramento | gerada por IA |
 | toalha.webp | Toalha de mesa, espelhada para repetir sem emenda | gerada por IA |
 
+Geradas com o Codex a pedido de Matheus Bezerra, com aprovação dele, em 2026-12-23, para o cartão de Natal. Originais em assets-src/,
+recorte e compressão em scripts/process-card-art.mjs. São ilustrações: não representam o produto real.
+
+| Arquivo em /img/card/ | Conteúdo | Origem |
+|---|---|---|
+| peneira.webp | Peneira com açúcar de confeiteiro, com a tela aberta no recorte | gerada por IA |
+| mesa.webp | Tampo de mesa escuro | gerada por IA |
+| acucar.webp | Textura de açúcar de confeiteiro | gerada por IA |
+
+/img/card/logo.webp é o logo oficial (/img/brand/bauducco-logo.svg) só convertido para bitmap em alta resolução.
+
 ## Recortes das fotos oficiais
 
 Só o fundo branco foi removido (scripts/process-team-art.mjs e scripts/process-catalog-art.mjs); a embalagem não foi alterada.

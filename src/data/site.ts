@@ -30,6 +30,7 @@ export const NOTICE = {
 } as const;
 
 export const FOOTER = {
+  greeting: ["Feliz", "Natal"],
   credit: `Conceito por ${SITE.author} · ${SITE.handle}`,
   rights: "Marcas e fotos pertencem aos respectivos titulares.",
 } as const;

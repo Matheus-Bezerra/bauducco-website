@@ -9,7 +9,7 @@ Marcar [x] só quando eu aprovar a fatia e pedir o commit (o check entra no mesm
 - [x] F3 · Hero
 - [x] F4 · Time Panettone × Time Chocottone
 - [x] F5 · Fermentação natural + mais produtos
-- [ ] F6 · Monte seu cartão + rodapé
+- [x] F6 · Cartão escrito com açúcar + rodapé
 
 ## F0 · Setup
 Next.js (App Router) + TypeScript + Tailwind v4 + GSAP/@gsap/react + Lenis + sharp + ESLint/Prettier, com pnpm.
@@ -69,11 +69,15 @@ processados por scripts/process-team-art.mjs.
 Massas, panettone assando e toalha gerados por IA com aprovação, registrados em public/img/CREDITS.md. Originais em
 assets-src/, processados por scripts/process-fermentation-art.mjs. Recortes dos produtos em scripts/process-catalog-art.mjs.
 
-## F6 · Monte seu cartão de Natal + rodapé
-- Campo "Seu nome" + escolha Time Panettone / Time Chocottone + 3 mensagens curtas. Preview ao vivo de um cartão 4:5
-  (bom para stories) nas cores da marca. Botão "Baixar cartão" que gera um PNG via canvas.
-- Rodapé (o aviso e o crédito já existem desde a F3; aqui ele é completado): neve sutil (canvas leve), "Feliz Natal" grande em Fraunces, crédito "Conceito por Matheus Bezerra ·
-  @dev.matheusbezerra" e o aviso de conceito.
+## F6 · Cartão escrito com açúcar + rodapé
+- O nome digitado vira um estêncil sobre um cartão 4:5. Arrastar a peneira (mouse ou toque) derruba açúcar; com o nome coberto,
+  o estêncil sai voando e o nome fica escrito em açúcar. "Polvilhar açúcar" ou Enter no campo fazem a cena sozinhos.
+- Time Panettone / Time Chocottone (já vem da F4; trocar vira o cartão) + 3 mensagens curtas. Sem nome, o açúcar escreve
+  "Feliz Natal". Logo oficial no topo. "Baixar cartão" gera um PNG de 1080×1350; no celular abre o compartilhamento, se houver.
+- Rodapé: o açúcar vira neve e se acumula sobre "Feliz Natal" (com o nome, se houver); mouse ou dedo sopram. Embaixo, o aviso
+  de conceito, o link oficial e o crédito "Conceito por Matheus Bezerra · @dev.matheusbezerra".
+Peneira, mesa e textura de açúcar geradas por IA com aprovação, registradas em public/img/CREDITS.md. Originais em assets-src/,
+processados por scripts/process-card-art.mjs.
 
 Detalhes de qualidade em todas as fases: entrada de títulos com split por palavra, botões magnéticos, padrão gráfico
 discreto (estrelas e mini panettones) nas seções creme. Nível de site premiado, não de template.

@@ -22,13 +22,6 @@ export type GeneratedImage = {
   alpha: boolean;
 };
 
-export type SectionStub = {
-  id: string;
-  title: string;
-  note: string;
-  theme: "cream" | "gold" | "chocolate";
-};
-
 export type HeroBitKind = "raisin" | "orange" | "citron" | "cherry";
 
 export type HeroBit = {
@@ -89,4 +82,17 @@ export type CatalogProduct = {
   href: string;
   image: { src: string; width: number; height: number };
   scale: number;
+};
+
+export type CardLook = {
+  paper: string;
+  star: string;
+  credit: string;
+  panel: [string, string];
+};
+
+export type CardContent = {
+  name: string;
+  team: TeamId;
+  message: string;
 };

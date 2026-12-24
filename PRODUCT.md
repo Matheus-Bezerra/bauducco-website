@@ -29,7 +29,7 @@ Redesign independente, sem vínculo ou aprovação da Bauducco.
 Cada projeto do portfólio traz uma mecânica nova e não repete as anteriores (Vero Latte: caixa que abre no scroll,
 padrão de picolés; Monster: clique na lata, seletor de 4 latas, Raio-X de números, palavra gigante em contorno,
 catálogo em faixas). Aqui: laço de presente que se desfaz e panettone que se parte ao meio no hero, fita arrastável
-Panettone × Chocottone, scroll horizontal com a massa que cresce e empurra as letras e gerador de cartão de Natal em PNG.
+Panettone × Chocottone, scroll horizontal com a massa que cresce e empurra as letras e cartão de Natal em PNG com o nome escrito em açúcar peneirado.
 
 ## Operating Context
 
@@ -60,7 +60,7 @@ Textos conferidos em bauducco.com.br (19/12/2026):
 - Chocottone: "Criado pela Bauducco, massa macia com generosas gotas de chocolate."
 - Fermentação natural: "A técnica usada há mais de 70 anos em nossos Pães, Panettones, Chocottone e Colombas."
 
-Fotos de produto: só as oficiais da loja (lista em PROMPT-INICIAL.md, F1). Ilustrações do hero, dos times e da fermentação: geradas por IA
+Fotos de produto: só as oficiais da loja (lista em PROMPT-INICIAL.md, F1). Ilustrações do hero, dos times, da fermentação e do cartão: geradas por IA
 com aprovação. Tudo com origem em public/img/CREDITS.md.
 Não inventar ingredientes, pesos, tempos de fermentação, dados nutricionais, preços nem história da marca.
 Imagens por IA só com aprovação.

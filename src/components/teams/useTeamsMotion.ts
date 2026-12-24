@@ -6,6 +6,7 @@ import { HERO_ART } from "@/data/hero-art.generated";
 import { TEAMS } from "@/data/teams";
 import type { TeamId } from "@/data/types";
 import { gsap, MQ, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { setGuest } from "@/lib/guest";
 import { createRibbonChain, type Grip } from "./ribbon-chain";
 
 const WIN_AT = 0.7;
@@ -175,6 +176,7 @@ export function useTeamsMotion(root: RefObject<HTMLElement | null>) {
         const win = safe((team: TeamId) => {
           if (phase !== "playing") return;
           phase = "won";
+          setGuest({ team });
           dragging = false;
           hideHint();
           frame.style.cursor = "default";
