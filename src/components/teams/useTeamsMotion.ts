@@ -190,7 +190,7 @@ export function useTeamsMotion(root: RefObject<HTMLElement | null>) {
           scene = gsap.timeline({ defaults: { ease: "expo.out" } });
           scene
             .to(".team-bow", { scale: 0, duration: time(0.35), ease: "back.in(1.6)" }, 0)
-            .to([handle, ".team-chevron"], { autoAlpha: 0, duration: time(0.35) }, 0)
+            .to(handle, { autoAlpha: 0, duration: time(0.35) }, 0)
             .to(
               ".team-title-word",
               { yPercent: -115, duration: time(0.5), stagger: time(0.03), ease: "power2.in" },
@@ -300,7 +300,7 @@ export function useTeamsMotion(root: RefObject<HTMLElement | null>) {
             .to(".team-title-word", { yPercent: 0, duration: time(0.8) }, time(0.25))
             .to(".team-name", { autoAlpha: 1, duration: time(0.5) }, time(0.3))
             .to(".team-bit", { autoAlpha: 1, scale: 1, duration: time(0.6) }, time(0.2))
-            .to([handle, ".team-chevron"], { autoAlpha: 1, duration: time(0.2) }, time(0.2))
+            .to(handle, { autoAlpha: 1, duration: time(0.2) }, time(0.2))
             .to(".team-bow", { scale: 1, duration: time(0.7), ease: "back.out(2)" }, time(0.35))
             .call(() => handle.focus({ preventScroll: true }), undefined, time(0.3));
         });
@@ -353,15 +353,6 @@ export function useTeamsMotion(root: RefObject<HTMLElement | null>) {
 
         const idle = gsap.timeline({ paused: true });
         if (!reduced) {
-          const nudge = { duration: 0.7, ease: "sine.inOut", yoyo: true, repeat: -1 };
-          idle
-            .fromTo(
-              ".team-nudge-left",
-              { x: 2, rotation: 180 },
-              { x: -4, rotation: 180, ...nudge },
-              0,
-            )
-            .fromTo(".team-nudge-right", { x: -2 }, { x: 4, ...nudge }, 0);
           q(".team-idle-panettone").forEach((bit, index) => {
             idle.fromTo(
               bit,
@@ -425,13 +416,12 @@ export function useTeamsMotion(root: RefObject<HTMLElement | null>) {
               time(1.15),
             )
             .to(".team-name", { autoAlpha: 1, y: 0, duration: time(0.8) }, time(1.2))
-            .to(".team-chevron", { autoAlpha: 1, duration: time(0.4) }, time(1.5))
             .to(".team-hint", { xPercent: 0, duration: time(1.1) }, time(1.6));
         });
 
         gsap.set(".team-title-word", { yPercent: 115 });
         gsap.set(".team-name", { autoAlpha: 0, y: reduced ? 0 : 24 });
-        gsap.set([handle, ".team-chevron"], { autoAlpha: 0 });
+        gsap.set(handle, { autoAlpha: 0 });
         gsap.set(".team-hint", { xPercent: tucked });
         whisper();
         gsap.set(".team-bow", { scale: 0 });
