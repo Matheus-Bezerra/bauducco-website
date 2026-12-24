@@ -28,21 +28,21 @@ Redesign independente, sem vínculo ou aprovação da Bauducco.
 
 Cada projeto do portfólio traz uma mecânica nova e não repete as anteriores (Vero Latte: caixa que abre no scroll,
 padrão de picolés; Monster: clique na lata, seletor de 4 latas, Raio-X de números, palavra gigante em contorno,
-catálogo em faixas). Aqui: laço de presente que se desfaz e panettone que se parte ao meio no hero, divisor arrastável
-Panettone × Chocottone, scroll horizontal com a massa crescendo e gerador de cartão de Natal em PNG.
+catálogo em faixas). Aqui: laço de presente que se desfaz e panettone que se parte ao meio no hero, fita arrastável
+Panettone × Chocottone, scroll horizontal com a massa que cresce e empurra as letras e cartão de Natal em PNG com o nome escrito em açúcar peneirado.
 
 ## Operating Context
 
-Visitante chega pelo reel, rola o hero pinado, brinca com o divisor, monta e baixa um cartão (4:5, bom para stories)
+Visitante chega pelo reel, rola o hero pinado, brinca com o divisor, acompanha a massa crescer até a mesa, vê mais produtos, monta e baixa um cartão (4:5, bom para stories)
 e pode seguir para a loja oficial. Sem som automático.
 
 ## Capabilities and Constraints
 
 - Conteúdo tipado em src/data/; nada de texto, link ou número fixo em componente.
-- Sem preços. Datas da contagem para a ceia (24/12 às 20h, horário de Brasília) em src/data.
-- Navbar flutuante só com logo, contador da ceia e botão "Monte seu cartão" (decidido em 19/12/2026: sem links de seção).
+- Sem preços.
+- Navbar flutuante com logo, links de seção e botão "Monte seu cartão". Sem contador e sem faixa no topo (retirados na F3).
 - Animar só transform, opacity e clip-path; respeitar prefers-reduced-motion; 60 fps.
-- Manter robots noindex e o aviso de conceito (faixa do topo e rodapé).
+- Manter robots noindex e o aviso de conceito (só no rodapé).
 
 ## Brand Commitments
 
@@ -50,7 +50,7 @@ e pode seguir para a loja oficial. Sem som automático.
   vermelho #D52B1E (só logo e detalhes), creme #FBF6EE.
 - Fraunces (títulos 800–900) e Inter (texto).
 - Tom de voz: caloroso, tradição, família. Português do Brasil.
-- Clima natalino integrado, nunca clip-art: laço de presente no hero, contagem para a ceia, neve sutil só no rodapé.
+- Clima natalino integrado, nunca clip-art: laço de presente no hero, fita de cetim nos times, neve sutil só no rodapé.
 
 ## Evidence on Hand
 
@@ -60,7 +60,8 @@ Textos conferidos em bauducco.com.br (19/12/2026):
 - Chocottone: "Criado pela Bauducco, massa macia com generosas gotas de chocolate."
 - Fermentação natural: "A técnica usada há mais de 70 anos em nossos Pães, Panettones, Chocottone e Colombas."
 
-Fotos: só as oficiais da loja (lista em PROMPT-INICIAL.md, F1), com origem em public/img/CREDITS.md.
+Fotos de produto: só as oficiais da loja (lista em PROMPT-INICIAL.md, F1). Ilustrações do hero, dos times, da fermentação e do cartão: geradas por IA
+com aprovação. Tudo com origem em public/img/CREDITS.md.
 Não inventar ingredientes, pesos, tempos de fermentação, dados nutricionais, preços nem história da marca.
 Imagens por IA só com aprovação.
 

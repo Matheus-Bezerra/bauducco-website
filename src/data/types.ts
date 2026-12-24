@@ -22,28 +22,77 @@ export type GeneratedImage = {
   alpha: boolean;
 };
 
-export type CeiaUnit = "days" | "hours" | "minutes";
+export type HeroBitKind = "raisin" | "orange" | "citron" | "cherry";
 
-export type CeiaCopy = {
-  calendar: {
-    month: number;
-    ceiaDay: number;
-    ceiaHour: number;
-    festasDay: number;
-    utcOffsetHours: number;
-  };
-  previewParam: string;
-  before: string;
-  after: string;
-  natal: string;
-  festas: string;
-  units: Record<CeiaUnit, string>;
-  spoken: Record<CeiaUnit, [string, string]> & { and: string };
+export type HeroBit = {
+  kind: HeroBitKind;
+  x: number;
+  y: number;
+  rotate: number;
+  depth: 1 | 2 | 3;
+  size: number;
+  desktopOnly?: boolean;
 };
 
-export type SectionStub = {
+export type HeroCrumb = {
+  art: number;
+  x: number;
+  lift: number;
+  rotate: number;
+  size: number;
+  delay: number;
+};
+
+export type TeamId = "panettone" | "chocottone";
+
+export type TeamBitKind =
+  "raisin" | "orange" | "citron" | "cherry" | "drop1" | "drop2" | "drop3" | "chunk";
+
+export type TeamBit = {
+  kind: TeamBitKind;
+  x: number;
+  y: number;
+  rotate: number;
+  depth: 1 | 2 | 3;
+  size: number;
+  desktopOnly?: boolean;
+};
+
+export type Team = {
+  id: TeamId;
+  product: string;
+  name: [string, string];
+  almost: string;
+  result: string;
+  text: VerifiedText;
+  store: string;
+  theme: "cream" | "chocolate";
+  bits: TeamBit[];
+  burst: TeamBitKind[];
+};
+
+export type FermentationStage = {
+  id: "raw" | "risen" | "baking" | "baked";
+  label: string;
+};
+
+export type CatalogProduct = {
   id: string;
-  title: string;
-  note: string;
-  theme: "cream" | "gold" | "chocolate";
+  name: string;
+  href: string;
+  image: { src: string; width: number; height: number };
+  scale: number;
+};
+
+export type CardLook = {
+  paper: string;
+  star: string;
+  credit: string;
+  panel: [string, string];
+};
+
+export type CardContent = {
+  name: string;
+  team: TeamId;
+  message: string;
 };

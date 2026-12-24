@@ -5,11 +5,11 @@ Trabalhe em fases (F0 a F6). Ao fim de cada fase, pare, mostre o que mudou e pro
 Marcar [x] só quando eu aprovar a fatia e pedir o commit (o check entra no mesmo commit).
 - [x] F0 · Setup
 - [x] F1 · Imagens
-- [x] F2 · Estrutura + faixa de aviso + navbar
-- [ ] F3 · Hero
-- [ ] F4 · Time Panettone × Time Chocottone
-- [ ] F5 · Fermentação natural + catálogo
-- [ ] F6 · Monte seu cartão + rodapé
+- [x] F2 · Estrutura + navbar
+- [x] F3 · Hero
+- [x] F4 · Time Panettone × Time Chocottone
+- [x] F5 · Fermentação natural + mais produtos
+- [x] F6 · Cartão escrito com açúcar + rodapé
 
 ## F0 · Setup
 Next.js (App Router) + TypeScript + Tailwind v4 + GSAP/@gsap/react + Lenis + sharp + ESLint/Prettier, com pnpm.
@@ -30,42 +30,54 @@ Logo (SVG): https://decoims.com/bauducco/22861635-0cb8-4fa5-9fd2-eb487db13d72/ba
 Faltando (Panettone 908g tradicional, fotos de miolo, frutas, gotas de chocolate): procure na loja oficial
 (lojabauducco.com.br) e, se não houver, na web, seguindo as prioridades do CLAUDE.md. Me mostre a lista antes de baixar.
 
-## F2 · Estrutura + faixa de aviso + navbar
-Faixa fixa no topo: "Protótipo de portfólio: redesign conceitual independente, sem vínculo ou aprovação da Bauducco."
-+ link para o site oficial. Navbar flutuante arredondada com o logo e o botão "Monte seu cartão".
-- Contagem para a ceia: um contador discreto na navbar ("faltam 2d 05h para a ceia") até 24/12 às 20h (horário de Brasília).
-  De 24/12 às 20h até 25/12, mostra "Feliz Natal!". A partir de 26/12, mostra "Boas festas". Datas em src/data.
+## F2 · Estrutura + navbar
+Navbar flutuante arredondada com o logo, os links "Panettone e Chocottone", "Fermentação natural" e "Produtos" e o botão
+"Monte seu cartão". No celular ficam o logo, "Produtos" e o botão. Sem faixa no topo e sem contador (retirados na F3).
+Aviso só no rodapé: "Protótipo de portfólio: redesign conceitual independente, sem vínculo ou aprovação da Bauducco."
++ link para o site oficial.
 
 ## F3 · HERO (a peça principal do reel)
-Seção pinada com ScrollTrigger (~300vh):
-1. Caixa de panettone amarela fechada no centro, título "O Natal começa quando abre o panettone." e um "Role para abrir" discreto.
-2. A caixa começa embrulhada como presente, com uma fita vermelha e um laço. O primeiro trecho do scroll DESFAZ o laço
-   (as pontas da fita se soltam e caem para os lados, com clip-path/transform) antes de qualquer outra coisa.
-3. Na sequência do scroll: a tampa abre em 3D (rotateX) → o panettone sobe de dentro da caixa → o panettone se PARTE AO MEIO
-   (as metades se afastam e giram levemente, revelando o miolo com frutas) → passas e frutas cristalizadas
-   "explodem" em parallax, com profundidades e velocidades diferentes → o título vira "Feito com fermentação natural."
-Peças em SVG por camadas (comentários "TROCAR:"), prontas para virar PNG recortado depois.
-Observação: na F3 pode ser que precisemos de imagens geradas por IA (metades do panettone com miolo, frutas e passas, gotas
-de chocolate, panettone inteiro, caixa em branco). Matheus gera no ChatGPT (prompts e regras na conversa da F1) e envia os
-PNGs; registrar em public/img/CREDITS.md como "gerada por IA". Avisar antes de começar a F3 quais peças fazem falta.
+Seção pinada (420svh no desktop, 340svh no celular), da noite chocolate ao creme:
+1. Abertura: uma fita vermelha cruza a tela escura, dá a volta na caixa e vira o laço. A luz acende e entra o título
+   "Abra o presente. A mesa está posta.", com a dica "Puxe o laço ou role para abrir".
+2. Puxar o laço (mouse, toque ou Enter) solta a fita e toca a cena inteira sozinha, até a frase final. O scroll faz o mesmo.
+3. Na sequência do scroll: a tampa abre em 3D → a luz sai da caixa → o panettone sobe com vapor → uma linha de luz o corta
+   e ele se PARTE AO MEIO, com migalhas e frutas em parallax → círculos dourado e creme varrem a tela → o título vira
+   "Feito com fermentação natural."
+Peças geradas por IA com aprovação, registradas em public/img/CREDITS.md. Originais em assets-src/, processados por
+scripts/process-hero-art.mjs.
 
-## F4 · Time Panettone × Time Chocottone (divisor arrastável)
-Tela dividida: à esquerda, o panettone (fundo creme, passas e frutas flutuando); à direita, o chocottone (fundo chocolate,
-gotas caindo). Uma alça central arrastável (mouse, touch, setas do teclado) revela mais de um lado. Passando de 70%,
-aquele lado "vence": o fundo toma a tela e aparece "Você é Time Panettone!" ou "Você é Time Chocottone!".
-Use os textos conferidos do CLAUDE.md e as fotos oficiais dos produtos.
+## F4 · Time Panettone × Time Chocottone (fita arrastável)
+Um só panettone partido no centro, continuação do hero, e uma fita de cetim vertical que o divide. À esquerda, fundo creme
+e miolo com frutas; à direita, fundo chocolate e miolo com gotas. Arrastar (mouse, toque ou setas do teclado) troca o
+recheio ao vivo, e a fita ondula com a velocidade.
+1. Entrada: a fita desce, o chocolate se abre e o título "Qual é o seu time?" se divide em volta dela.
+2. Dica escondida atrás da fita: "Arraste a fita" e "e escolha seu time". Perto de um lado surge "Quase Time Panettone…"
+   ou "Quase Time Chocottone…".
+3. Passando de 70%, o lado vence sozinho: a cor toma a tela, os recheios voam e entram "Você é Time Panettone!" ou "Você é
+   Time Chocottone!", a caixa oficial de 908 g, o texto conferido, "Ver na loja oficial" e "Trocar de time".
+Chocottone partido e gotas gerados por IA com aprovação, registrados em public/img/CREDITS.md. Originais em assets-src/,
+processados por scripts/process-team-art.mjs.
 
-## F5 · Fermentação natural (scroll horizontal) + catálogo
-- Painéis horizontais pinados: Massa → Fermentação → Forno → Mesa. Uma massa em SVG cresce com o scroll até virar
-  panettone no último painel. Frase-âncora: "A técnica usada há mais de 70 anos." Nenhum número inventado.
-- Catálogo de Natal: Panettone, Chocottone, latas e cestas, com as fotos oficiais. Sem preços. Hover com elevação e
-  tilt 3D leve seguindo o mouse. Botão "Ver na loja oficial".
+## F5 · A massa que empurra (scroll horizontal) + mais produtos na mesa
+- Seção pinada (540svh) com uma única massa no centro. Título e frases correm na horizontal e as letras sobem para contornar
+  a massa, que cresce, cai na forma, passa pelo arco do forno e chega à mesa como o panettone do hero. Mouse, toque ou Enter
+  afundam a massa. Barra com as etapas Massa, Fermentação, Forno e Mesa. Frase oficial dos 70 anos; nenhum número inventado.
+- Massa em canvas WebGL, sem lib nova. Sem WebGL aparecem as fotos; com movimento reduzido, as quatro etapas paradas.
+- "Mais produtos para a sua mesa": complemento leve, com 9 produtos oficiais pequenos sobre a toalha. Cada um leva à página
+  dele na loja oficial. Sem preços. Hover com elevação e tilt 3D leve; no celular, a mesa rola para o lado.
+Massas, panettone assando e toalha gerados por IA com aprovação, registrados em public/img/CREDITS.md. Originais em
+assets-src/, processados por scripts/process-fermentation-art.mjs. Recortes dos produtos em scripts/process-catalog-art.mjs.
 
-## F6 · Monte seu cartão de Natal + rodapé
-- Campo "Seu nome" + escolha Time Panettone / Time Chocottone + 3 mensagens curtas. Preview ao vivo de um cartão 4:5
-  (bom para stories) nas cores da marca. Botão "Baixar cartão" que gera um PNG via canvas.
-- Rodapé: neve sutil (canvas leve), "Feliz Natal" grande em Fraunces, crédito "Conceito por Matheus Bezerra ·
-  @dev.matheusbezerra" e o aviso de conceito.
+## F6 · Cartão escrito com açúcar + rodapé
+- O nome digitado vira um estêncil sobre um cartão 4:5. Arrastar a peneira (mouse ou toque) derruba açúcar; com o nome coberto,
+  o estêncil sai voando e o nome fica escrito em açúcar. "Polvilhar açúcar" ou Enter no campo fazem a cena sozinhos.
+- Time Panettone / Time Chocottone (já vem da F4; trocar vira o cartão) + 3 mensagens curtas. Sem nome, o açúcar escreve
+  "Feliz Natal". Logo oficial no topo. "Baixar cartão" gera um PNG de 1080×1350; no celular abre o compartilhamento, se houver.
+- Rodapé: o açúcar vira neve e se acumula sobre "Feliz Natal" (com o nome, se houver); mouse ou dedo sopram. Embaixo, o aviso
+  de conceito, o link oficial e o crédito "Conceito por Matheus Bezerra · @dev.matheusbezerra".
+Peneira, mesa e textura de açúcar geradas por IA com aprovação, registradas em public/img/CREDITS.md. Originais em assets-src/,
+processados por scripts/process-card-art.mjs.
 
 Detalhes de qualidade em todas as fases: entrada de títulos com split por palavra, botões magnéticos, padrão gráfico
 discreto (estrelas e mini panettones) nas seções creme. Nível de site premiado, não de template.

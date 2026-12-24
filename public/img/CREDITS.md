@@ -37,4 +37,57 @@ public/img/products/{produto}/{nome}.{ext}. Consulta feita em 2026-12-19.
 
 ## Imagens geradas por IA
 
-(nenhuma)
+Geradas com o Codex a pedido de Matheus Bezerra, com aprovação dele, em 2026-12-23. Originais em assets-src/,
+recorte e compressão em scripts/process-hero-art.mjs. São ilustrações: não representam o produto real.
+
+| Arquivo em /img/hero/ | Conteúdo | Origem |
+|---|---|---|
+| panettone-inteiro.webp, panettone-metades.webp | Panettone inteiro e partido ao meio | gerada por IA |
+| laco.webp, fita-h.webp | Laço e fita de cetim | gerada por IA |
+| textura-caixa.webp | Textura dourada da caixa | gerada por IA |
+| fruta-passa.webp, fruta-laranja.webp, fruta-cidra.webp, fruta-cereja.webp | Frutas | gerada por IA |
+| migalha-1.webp a migalha-8.webp | Migalhas de massa | gerada por IA |
+| vapor.webp | Vapor | gerada por IA |
+
+Geradas com o Codex a pedido de Matheus Bezerra, com aprovação dele, em 2026-12-23, para a seção dos times. Originais em
+assets-src/, recorte e compressão em scripts/process-team-art.mjs. São ilustrações: não representam o produto real.
+
+| Arquivo em /img/teams/ | Conteúdo | Origem |
+|---|---|---|
+| chocottone-metades.webp | Chocottone partido ao meio, editado a partir de panettone-metades | gerada por IA |
+| gota-1.webp, gota-2.webp, gota-3.webp, pedaco-chocolate.webp | Gotas e pedaço de chocolate | gerada por IA |
+
+Geradas com o Codex a pedido de Matheus Bezerra, com aprovação dele, em 2026-12-23, para a seção da fermentação. Originais em assets-src/,
+recorte e compressão em scripts/process-fermentation-art.mjs. São ilustrações: não representam o produto real.
+
+| Arquivo em /img/fermentation/ | Conteúdo | Origem |
+|---|---|---|
+| massa-crua.webp, massa-crescida.webp | Massa antes e depois de crescer | gerada por IA |
+| massa-forma.webp, forma.webp | Massa na forma e só a forma, editadas a partir de panettone-inteiro | gerada por IA |
+| panettone-assando.webp | Panettone no meio do forno, editado a partir de panettone-inteiro | gerada por IA |
+| panettone-pronto.webp | O mesmo panettone-inteiro do hero, em outro enquadramento | gerada por IA |
+| toalha.webp | Toalha de mesa, espelhada para repetir sem emenda | gerada por IA |
+
+Geradas com o Codex a pedido de Matheus Bezerra, com aprovação dele, em 2026-12-23, para o cartão de Natal. Originais em assets-src/,
+recorte e compressão em scripts/process-card-art.mjs. São ilustrações: não representam o produto real.
+
+| Arquivo em /img/card/ | Conteúdo | Origem |
+|---|---|---|
+| peneira.webp | Peneira com açúcar de confeiteiro, com a tela aberta no recorte | gerada por IA |
+| mesa.webp | Tampo de mesa escuro | gerada por IA |
+| acucar.webp | Textura de açúcar de confeiteiro | gerada por IA |
+
+/img/card/logo.webp é o logo oficial (/img/brand/bauducco-logo.svg) só convertido para bitmap em alta resolução.
+
+## Recortes das fotos oficiais
+
+Só o fundo branco foi removido (scripts/process-team-art.mjs e scripts/process-catalog-art.mjs); a embalagem não foi alterada.
+
+| Arquivo em /img/teams/ | Foto de origem |
+|---|---|
+| caixa-panettone.webp | /img/products/panettone-908g/vista-2.jpg |
+| caixa-chocottone.webp | /img/products/chocottone-908g/capa.jpg |
+| /img/catalog/panettone-908g.webp | /img/products/panettone-908g/vista-2.jpg |
+| /img/catalog/chocottone-908g.webp | /img/products/chocottone-908g/capa.jpg |
+| /img/catalog/chocottone-lata-750g.webp | /img/products/chocottone-lata-750g/vista-1.png |
+| /img/catalog/(demais produtos).webp | /img/products/(mesma pasta)/vista-1.jpg |

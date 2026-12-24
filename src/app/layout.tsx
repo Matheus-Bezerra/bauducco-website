@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
+import { Footer } from "@/components/footer/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { NAV, SITE } from "@/data/site";
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <main id="conteudo" tabIndex={-1} className="outline-none">
             {children}
           </main>
+          <Footer />
         </SmoothScroll>
       </body>
     </html>

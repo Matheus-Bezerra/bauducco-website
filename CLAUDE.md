@@ -1,7 +1,7 @@
 # Bauducco Natal · experiência conceitual
 
 Redesign conceitual independente (portfólio de Matheus Bezerra · @dev.matheusbezerra). Sem vínculo ou aprovação da Bauducco.
-O aviso de conceito aparece na faixa fixa do topo e no rodapé. Projeto de vitrine para reels no Instagram: as animações
+O aviso de conceito aparece só no rodapé. Projeto de vitrine para reels no Instagram: as animações
 precisam ser impressionantes, suaves (60 fps) e boas de gravar em tela.
 
 ## Trabalho por fatias (ênfase)
@@ -15,10 +15,10 @@ Novas seções além das fatias só depois de F0 a F6 aprovadas, e combinadas co
 Cada projeto apresenta uma INOVAÇÃO. Não repetir mecânicas dos projetos anteriores:
 - Vero Latte: caixa que abre no scroll, padrão de picolés.
 - Monster: clicar na lata, seletor de 4 latas, "Raio-X" de números, palavra gigante em contorno, catálogo em faixas.
-Aqui as mecânicas novas são: panettone que se parte ao meio no hero, divisor arrastável Panettone × Chocottone,
-scroll horizontal com a massa crescendo e gerador de cartão de Natal em PNG.
+Aqui as mecânicas novas são: laço que se puxa para abrir o presente e panettone que se parte ao meio no hero,
+fita arrastável que troca o recheio entre Panettone e Chocottone, scroll horizontal com a massa que cresce e empurra as letras e gerador de cartão de Natal em PNG.
 Clima natalino integrado à experiência, nunca clip-art (nada de Papai Noel colado, gorro em tudo ou pisca-pisca):
-o destaque natalino é o laço de presente no hero, mais a contagem para a ceia e a neve sutil só no rodapé. Sem som automático.
+o destaque natalino é o laço de presente no hero, mais a neve sutil só no rodapé. Sem contador na navbar. Sem som automático.
 
 ## Referência de estilo: ../monster-energy
 Meu projeto anterior fica na pasta irmã ../monster-energy. Use como referência do MEU jeito de criar sites:
